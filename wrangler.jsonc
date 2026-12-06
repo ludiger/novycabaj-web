@@ -1,0 +1,8 @@
+// Cloudflare Workers – statický web novycabaj.sk (bez servera, len súbory)
+{
+  "name": "novycabaj-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}

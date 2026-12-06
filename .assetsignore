@@ -1,0 +1,10 @@
+.git
+.github
+scripts
+node_modules
+README.md
+wrangler.jsonc
+.assetsignore
+.gitignore
+data/raw
+data/fb-stav.json
