@@ -12,8 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Nový Cabaj">
 <meta property="og:image" content="https://novycabaj.sk/assets/banner.jpg">
 <meta name="description" content="Susedský web pre Nový Cabaj a okolie: oznamy obce, vývoz odpadu, akcie, počasie a miestni remeselníci. Aktualizuje sa automaticky.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 /* VOICE: priateľská susedská vývesná tabuľa, vecná a rýchla na mobile
    IDEA: obecná vývesná tabuľa pri zastávke, ktorá sa sama prepisuje
@@ -112,6 +111,13 @@ input,select,textarea{font:16px "Source Sans 3",sans-serif;padding:10px 12px;min
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.num{background:var(--card);border-radius:12px;padding:14px}.num b{font:800 30px Montserrat,sans-serif;display:block}
 footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
 @media(max-width:600px){.list li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:760px;margin:0 auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:18px 20px;display:none}.cookie.on{display:block}.cookie h3{margin:0 0 6px;font:700 17px Montserrat,sans-serif;color:var(--deep)}.cookie p{margin:0 0 12px;font-size:15px;line-height:1.5}.cookie .cb{display:flex;flex-wrap:wrap;gap:8px}.cookie .cb .btn{flex:1 1 150px;min-height:42px;padding:8px 14px;font-size:15px}.cookie .btn.sec{background:#fff;color:var(--deep);border:2px solid var(--deep)}.cookie .opts{display:none;margin:0 0 12px;border-top:1px solid var(--line);padding-top:10px}.cookie.nast .opts{display:block}.cookie .opt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.4}.cookie .opt input{width:20px;height:20px;min-height:0;padding:0;margin:2px 0 0;flex:none;accent-color:var(--wheat)}.cookie .opt small{display:block;color:var(--mut);font-size:14px}.cookie .ulozit{display:none}.cookie.nast .ulozit{display:inline-flex}.cookie.nast .nastBtn{display:none}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.qb{min-width:0;text-align:center}
+@media(max-width:700px){.scroll{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:24px}}
+@media(max-width:560px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.qb{grid-template-columns:28px minmax(0,1fr);justify-items:start;align-items:center;gap:10px;padding:14px;text-align:left;font-size:15px}.qb svg{width:26px;height:26px}}
+.cookie{box-sizing:border-box}.cookie .cb .btn{min-width:0}
 </style>
 </head>
 <body>
@@ -271,8 +277,24 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
 
 <footer class="band"><div class="wrap">
  <p style="margin:0 0 6px"><b style="color:#fff">novycabaj.sk</b> je susedský web, nie oficiálny web obce. Oznamy a harmonogram odpadu preberáme automaticky z <a href="https://www.cabajcapor.sk">cabajcapor.sk</a>, počasie z Open-Meteo.</p>
- <p style="margin:0" id="upd">Aktualizácia: –</p>
+ <p style="margin:0 0 6px" id="upd">Aktualizácia: –</p>
+ <p style="margin:0"><a href="sukromie.html">Ochrana súkromia a cookies</a> · <a href="#" id="cookieNast">Nastavenia cookies</a></p>
 </div></footer>
+
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="cookieH">
+ <h3 id="cookieH">Súkromie a cookies</h3>
+ <p>Web používa len nevyhnutné úložisko, ktoré si pamätá vašu voľbu. Upozornenia do mobilu zabezpečuje služba OneSignal, ktorá sa načíta iba s vaším súhlasom. Nepoužívame reklamné ani sledovacie cookies. <a href="sukromie.html">Viac informácií</a></p>
+ <div class="opts">
+  <label class="opt"><input type="checkbox" checked disabled><span><b>Nevyhnutné</b><small>Zapamätanie vašej voľby o cookies. Bez nich web nefunguje správne.</small></span></label>
+  <label class="opt"><input type="checkbox" id="ckPush"><span><b>Upozornenia do mobilu (OneSignal)</b><small>Umožní zapnúť upozornenia o akciách, zbierkach a odpade. Ukladá identifikátor odberu a vybrané témy.</small></span></label>
+ </div>
+ <div class="cb">
+  <button class="btn" type="button" id="ckAll">Prijať všetko</button>
+  <button class="btn sec" type="button" id="ckNone">Odmietnuť</button>
+  <button class="btn sec nastBtn" type="button" id="ckSet">Nastavenia</button>
+  <button class="btn ulozit" type="button" id="ckSave">Uložiť výber</button>
+ </div>
+</div>
 
 <script>
 {
@@ -341,13 +363,26 @@ load('oznamy').then(oz => { const d = (oz||[]).filter(o => o.kategoria === 'dopr
 const ONESIGNAL_APP_ID = 'eb71860a-b3e8-4e66-93f1-3f8df286f0f9';
 const pushMsg = t => $('#pushMsg').textContent = t;
 let osReady = null;
-if (ONESIGNAL_APP_ID) {
+// súhlas s cookies (GDPR): OneSignal sa načíta len po súhlase
+const SUHLAS_KEY = 'nc_suhlas';
+const suhlas = () => { try { return JSON.parse(localStorage.getItem(SUHLAS_KEY)); } catch (e) { return null; } };
+const ulozSuhlas = push => { if (!push && osReady) osReady.then(OS => OS.User.PushSubscription.optOut()).catch(() => {}); try { localStorage.setItem(SUHLAS_KEY, JSON.stringify({ upozornenia: !!push, datum: new Date().toISOString() })); } catch (e) {} $('#cookie').classList.remove('on', 'nast'); if (push) startOS(); };
+function startOS() {
+ if (osReady || !ONESIGNAL_APP_ID) return osReady;
  osReady = new Promise(res => { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async OS => { await OS.init({ appId: ONESIGNAL_APP_ID, notifyButton: { enable: false }, welcomeNotification: { disable: false, title: 'Nový Cabaj', message: 'Ďakujeme! Upozornenia máte zapnuté.' },
   promptOptions: { autoPrompt: false, actionMessage: 'Chcete dostávať upozornenia o akciách, zbierkach a odvoze odpadu v Novom Cabaji?', acceptButtonText: 'Povoliť', cancelButtonText: 'Nie, ďakujem',
    slidedown: { prompts: [{ type: 'push', autoPrompt: false, text: { actionMessage: 'Chcete dostávať upozornenia o akciách, zbierkach a odvoze odpadu v Novom Cabaji?', acceptButton: 'Povoliť', cancelButton: 'Nie, ďakujem' } }] } } }); res(OS); }); });
  const sc = document.createElement('script'); sc.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sc.defer = true; document.head.appendChild(sc);
  osReady.then(OS => { const t = OS.User.getTags ? OS.User.getTags() : null; if (t && Object.keys(t).length) { $('#topics').querySelectorAll('input').forEach(i => i.checked = t[i.value] === '1'); if (OS.Notifications.permission) { $('#pushBtn').textContent = 'Uložiť výber'; pushMsg('Upozornenia máte zapnuté.'); } } });
+ return osReady;
 }
+if (suhlas()?.upozornenia) startOS();
+if (!suhlas()) $('#cookie').classList.add('on');
+$('#ckAll').addEventListener('click', () => ulozSuhlas(true));
+$('#ckNone').addEventListener('click', () => ulozSuhlas(false));
+$('#ckSet').addEventListener('click', () => { $('#ckPush').checked = !!suhlas()?.upozornenia; $('#cookie').classList.add('nast'); });
+$('#ckSave').addEventListener('click', () => ulozSuhlas($('#ckPush').checked));
+$('#cookieNast').addEventListener('click', e => { e.preventDefault(); $('#ckPush').checked = !!suhlas()?.upozornenia; $('#cookie').classList.add('on', 'nast'); });
 // návod na plochu: zvýrazniť zariadenie, inštalačné tlačidlo pre Android
 const isIos = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isAnd = /Android/i.test(navigator.userAgent);
@@ -360,7 +395,9 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal = e; $
 $('#installBtn').addEventListener('click', async () => { if (!instal) return; instal.prompt(); await instal.userChoice; instal = null; $('#installBtn').style.display = 'none'; });
 addEventListener('appinstalled', () => { $('#installBtn').style.display = 'none'; });
 $('#pushBtn').addEventListener('click', async () => {
- if (!osReady) { pushMsg('Upozornenia spustíme v najbližších dňoch. Dovtedy sledujte našu Facebook stránku.'); return; }
+ if (!ONESIGNAL_APP_ID) { pushMsg('Upozornenia spustíme v najbližších dňoch. Dovtedy sledujte našu Facebook stránku.'); return; }
+ // kliknutie na Zapnúť upozornenia = výslovný súhlas s touto funkciou
+ if (!osReady) { ulozSuhlas(true); pushMsg('Pripravujem upozornenia…'); await osReady; pushMsg('Pripravené. Ťuknite ešte raz na Zapnúť upozornenia.'); return; }
  try {
   const OS = await osReady;
   if (!OS.Notifications.isPushSupported()) { pushMsg('Tento prehliadač upozornenia nepodporuje. Na iPhone najprv pridajte web na plochu.'); return; }
