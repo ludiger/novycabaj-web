@@ -8,3 +8,4 @@ wrangler.jsonc
 .gitignore
 data/raw
 data/fb-stav.json
+.wrangler
