@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const DATA = path.join(ROOT, 'data');
 const OBEC = 'https://www.cabajcapor.sk';
 const FEEDS = { oznamy: 1, odpad: 17, kultura: 3 };
-const LAT = 48.27, LON = 17.97; // Nový Cabaj / Cabaj-Čápor
+const LAT = 48.275, LON = 18.054; // Nový Cabaj (Ružová ulica)
 const UA = 'novycabaj.sk-bot/1.0 (+https://novycabaj.sk)';
 
 // ---------- pomocné ----------

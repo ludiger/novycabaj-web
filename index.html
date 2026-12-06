@@ -74,6 +74,9 @@ button.btn,.btn{display:inline-flex;align-items:center;justify-content:center;mi
 @media(max-width:820px){.dir{grid-template-columns:minmax(0,1fr)}}
 .cats{display:flex;flex-wrap:wrap;gap:8px}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);margin-top:16px}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.biz{background:var(--bg);border-radius:12px;padding:14px 16px;display:grid;gap:2px}.biz b{font:600 16px Montserrat,sans-serif;line-height:1.25}.biz .meta{white-space:normal}.biz a.tel{font-weight:600;white-space:nowrap}
+.dgroup{grid-column:1/-1;font:600 15px Montserrat,sans-serif;color:var(--mut);margin-top:8px}
 form{display:grid;gap:12px;background:var(--card);padding:20px;border-radius:14px}
 label{font-weight:600;font-size:15px;display:grid;gap:4px}
 input,select,textarea{font:16px "Source Sans 3",sans-serif;padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
@@ -135,10 +138,10 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
 
 <section class="band alt-band" id="remeselnici"><div class="wrap dir">
  <div>
-  <h2>Remeselníci a služby</h2><p class="lead">Overení remeselníci a služby z Nového Cabaja a okolia do 15 km. Adresár sa plní automaticky z máp a z registrácií.</p>
+  <h2>Remeselníci a služby</h2><p class="lead">Firmy a služby v obci Cabaj-Čápor z verejných záznamov v Google Mapách. Chýba niekto? Pridajte ho formulárom.</p>
   <label for="q" style="margin-bottom:12px">Hľadať<input id="q" type="search" placeholder="napr. elektrikár, kaderníctvo, Nitra"></label>
   <div class="cats" id="cats"></div>
-  <div class="empty" id="dirList">Adresár sa práve pripravuje. Ste remeselník alebo poznáte dobrého? Pridajte ho formulárom vedľa.</div>
+  <div id="dirList" class="dlist"></div>
  </div>
  <form id="reg" novalidate>
   <h3>Pridať remeselníka alebo službu</h3>
@@ -242,10 +245,22 @@ Promise.all(['oznamy','odpad','pocasie','facebook','stav'].map(load)).then(([oz,
 
 // remeselníci
 const CATS = ['Elektrikár','Inštalatér','Murár','Obkladač','Maliar','Stolár','Strechy a klampiari','Záhradník','Kúrenie a klíma','Autoservis','Kaderníctvo','Kozmetika','Upratovanie','Doprava a sťahovanie','Účtovníctvo','Iné'];
-$('#cats').innerHTML = CATS.map(c => `<button class="chip" type="button" aria-pressed="false">${c}</button>`).join('');
 $('#rCat').innerHTML = CATS.map(c => `<option>${c}</option>`).join('');
-$('#cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { $('#q').value = b.textContent; $('#q').dispatchEvent(new Event('input')); } });
-$('#q').addEventListener('input', () => { const v = $('#q').value.trim(); $('#dirList').textContent = v ? `Pre „${v}“ zatiaľ nemáme záznam. Adresár sa plní, skúste to o pár dní, alebo pridajte niekoho, koho poznáte.` : 'Adresár sa práve pripravuje. Ste remeselník alebo poznáte dobrého? Pridajte ho formulárom vedľa.'; });
+load('remeselnici').then(d => {
+ const Z = (d && d.zaznamy) || []; let kat = '';
+ const kats = [...new Set(Z.map(z => z.kategoria))];
+ $('#cats').innerHTML = ['', ...kats].map(k => `<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="${k===kat}">${k ? esc(k) : 'Všetko'} <span class="meta">${k ? Z.filter(z=>z.kategoria===k).length : Z.length}</span></button>`).join('');
+ const draw = () => {
+  const q = $('#q').value.trim().toLowerCase();
+  const l = Z.filter(z => (!kat || z.kategoria === kat) && (!q || `${z.nazov} ${z.cinnost} ${z.kategoria} ${z.adresa}`.toLowerCase().includes(q)));
+  if (!l.length) { $('#dirList').innerHTML = `<div class="empty" style="grid-column:1/-1">${q ? `Pre „${esc(q)}“ zatiaľ nemáme záznam.` : 'Žiadne záznamy.'} Poznáte niekoho? Pridajte ho formulárom.</div>`; return; }
+  let last = '';
+  $('#dirList').innerHTML = l.map(z => { const g = !kat && z.kategoria !== last ? `<div class="dgroup">${esc(last = z.kategoria)}</div>` : ''; return g + `<div class="biz">${z.novyCabaj ? '<span class="tag novy">Nový Cabaj</span>' : ''}<b>${esc(z.nazov)}</b><span class="meta">${esc(z.cinnost)} · ${esc(z.adresa)}</span>${z.telefon ? `<a class="tel" href="tel:${esc(z.telefon.replace(/\s/g,''))}">${esc(z.telefon)}</a>` : ''}<span class="meta">${z.hodnotenie ? `★ ${esc(z.hodnotenie)} · ` : ''}<a href="${esc(z.odkaz)}">${esc(z.zdroj)}</a></span></div>`; }).join('');
+ };
+ $('#cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; kat = b.dataset.k; $('#cats').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
+ $('#q').addEventListener('input', draw);
+ draw();
+});
 $('#reg').addEventListener('submit', e => {
  e.preventDefault();
  const name = $('#rName').value.trim(), mail = $('#rMail').value.trim(), ico = $('#rIco').value.trim();
