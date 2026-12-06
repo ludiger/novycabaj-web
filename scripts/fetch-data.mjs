@@ -37,9 +37,16 @@ async function getText(url) {
 }
 async function getFeed(id) {
   if (process.env.LOCAL_RSS_DIR) return readFile(path.join(process.env.LOCAL_RSS_DIR, `${id}.xml`), 'utf8');
-  const xml = await getText(`${OBEC}/get_rss.php?id=${id}`);
-  if (!/<item[\s>]/.test(xml)) throw new Error(`RSS ${id} je prázdne (${xml.length} B): ${xml.slice(0, 200).replace(/\s+/g, ' ')}`);
-  return xml;
+  // 1. priamo z webu obce (z GitHubu ho blokuje overenie hCaptcha)
+  try {
+    const xml = await getText(`${OBEC}/get_rss.php?id=${id}`);
+    if (/<item[\s>]/.test(xml)) return xml;
+    log(`RSS ${id}: web obce nevrátil položky (${xml.length} B), skúšam kópiu zo zberača na Macu`);
+  } catch (e) { log(`RSS ${id}: ${e.message}, skúšam kópiu zo zberača na Macu`); }
+  // 2. kópia, ktorú nahráva zberač na Lubovom Macu (scripts/mac/zberac.sh) do data/raw/
+  const raw = await readFile(path.join(DATA, 'raw', `rss-${id}.xml`), 'utf8').catch(() => '');
+  if (!/<item[\s>]/.test(raw)) throw new Error(`RSS ${id}: nedostupné a kópia zo zberača chýba`);
+  return raw;
 }
 function parseRss(xml) {
   return [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].map(([it]) => ({
