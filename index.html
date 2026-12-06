@@ -26,7 +26,7 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,sel
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .lead{color:var(--mut);margin:10px 0 24px;max-width:62ch}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
 /* hlavička */
 header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
@@ -70,15 +70,18 @@ button.btn,.btn{display:inline-flex;align-items:center;justify-content:center;mi
 .waste{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .w{background:var(--bg);border-radius:14px;padding:16px 18px;border-left:8px solid var(--c,#888)}.w .d{font:800 28px Montserrat,sans-serif;white-space:nowrap}.w.past{opacity:.5}
 /* remeselníci */
-.dir{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px)}
+.dir{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.addbox{max-width:640px}.addbox summary{list-style:none;cursor:pointer;width:max-content}.addbox summary::-webkit-details-marker{display:none}.addbox[open] summary{margin-bottom:12px}
+.chips.sm .chip{min-height:38px;padding:5px 12px;font-size:14px}
+#q{max-width:420px}
 @media(max-width:820px){.dir{grid-template-columns:minmax(0,1fr)}}
-.cats{display:flex;flex-wrap:wrap;gap:8px}
+
 .empty{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);margin-top:16px}
-.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin-top:12px}
 .biz.hot{box-shadow:inset 0 0 0 2px var(--roof)}#susedia .biz{background:var(--card)}
-.biz{background:var(--bg);border-radius:12px;padding:14px 16px;display:grid;gap:2px}.biz b{font:600 16px Montserrat,sans-serif;line-height:1.25}.biz .meta{white-space:normal}.biz a.tel{font-weight:600;white-space:nowrap}
-.dgroup{grid-column:1/-1;font:600 15px Montserrat,sans-serif;color:var(--mut);margin-top:8px}
-form{display:grid;gap:12px;background:var(--card);padding:20px;border-radius:14px}
+.biz{background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;gap:1px;font-size:15px;line-height:1.35}.biz b{font:600 15px Montserrat,sans-serif;line-height:1.25}.biz .tag{font-size:12px;padding:0 8px}.biz .meta{white-space:normal}.biz a.tel{font-weight:600;white-space:nowrap}
+.dgroup{grid-column:1/-1;font:600 14px Montserrat,sans-serif;color:var(--mut);margin-top:10px;padding-bottom:2px;border-bottom:1px solid var(--line)}
+form{display:grid;gap:12px;align-content:start;align-self:start;background:var(--card);padding:20px;border-radius:14px}
 label{font-weight:600;font-size:15px;display:grid;gap:4px}
 input,select,textarea{font:16px "Source Sans 3",sans-serif;padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .note{font-size:14px;color:var(--mut);margin:0}
@@ -140,11 +143,11 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
 <section class="band alt-band" id="remeselnici"><div class="wrap dir">
  <div>
   <h2>Remeselníci a služby</h2><p class="lead">Firmy a služby v obci Cabaj-Čápor z verejných záznamov v Google Mapách. Chýba niekto? Pridajte ho formulárom.</p>
-  <label for="q" style="margin-bottom:12px">Hľadať<input id="q" type="search" placeholder="napr. elektrikár, kaderníctvo, Nitra"></label>
-  <div class="cats" id="cats"></div>
+  <label for="q" style="margin-bottom:12px;max-width:420px">Hľadať<input id="q" type="search" placeholder="napr. elektrikár, kaderníctvo, Nitra"></label>
+  <div class="chips sm" id="cats"></div>
   <div id="dirList" class="dlist"></div>
  </div>
- <form id="reg" novalidate>
+ <details class="addbox"><summary class="btn alt">+ Pridať remeselníka alebo službu</summary><form id="reg" novalidate>
   <h3>Pridať remeselníka alebo službu</h3>
   <label>Typ záznamu<select id="rType"><option>Som remeselník / firma</option><option>Odporúčam niekoho</option></select></label>
   <label>Meno alebo názov firmy<input id="rName" required autocomplete="organization"></label>
@@ -155,17 +158,17 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
   <button class="btn" type="submit">Odoslať</button>
   <p class="note">Po potvrdení e-mailu sa záznam zverejní automaticky. Každý záznam sa dá nahlásiť.</p>
   <div id="regMsg" aria-live="polite"></div>
- </form>
+ </form></details>
 </div></section>
 
 <section class="band" id="susedia"><div class="wrap dir">
  <div>
   <h2>Susedia susedom</h2><p class="lead">Darujte, vymeňte alebo požičajte veci susedom a pomôžte rodinám v núdzi. Inzerát vidia všetci z Nového Cabaja a okolia a po 30 dňoch sám zmizne.</p>
-  <div class="chips" id="adTypes" role="group" aria-label="Typ inzerátu"></div>
+  <div class="chips sm" id="adTypes" role="group" aria-label="Typ inzerátu"></div>
   <div id="zbierky"></div>
   <div id="ads" class="dlist"></div>
  </div>
- <form id="adForm" novalidate>
+ <details class="addbox"><summary class="btn alt">+ Pridať inzerát alebo zbierku</summary><form id="adForm" novalidate>
   <h3>Pridať inzerát alebo zbierku</h3>
   <label>Čo chcete urobiť<select id="aType"></select></label>
   <label>Názov<input id="aTitle" required maxlength="80" placeholder="napr. Detské oblečenie 98–110"></label>
@@ -174,7 +177,7 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
   <button class="btn" type="submit">Pridať</button>
   <p class="note">Inzerát sa po potvrdení e-mailu zverejní sám a po 30 dňoch zmizne. Zbierky pre deti a rodiny sa zverejnia aj na Facebook stránke. Predaj patrí do bazára na Facebooku, tu len zadarmo alebo výmenou.</p>
   <div id="adMsg" aria-live="polite"></div>
- </form>
+ </form></details>
 </div></section>
 
 <section class="band" id="komunita"><div class="wrap">
