@@ -37,7 +37,9 @@ async function getText(url) {
 }
 async function getFeed(id) {
   if (process.env.LOCAL_RSS_DIR) return readFile(path.join(process.env.LOCAL_RSS_DIR, `${id}.xml`), 'utf8');
-  return getText(`${OBEC}/get_rss.php?id=${id}`);
+  const xml = await getText(`${OBEC}/get_rss.php?id=${id}`);
+  if (!/<item[\s>]/.test(xml)) throw new Error(`RSS ${id} je prázdne (${xml.length} B): ${xml.slice(0, 200).replace(/\s+/g, ' ')}`);
+  return xml;
 }
 function parseRss(xml) {
   return [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].map(([it]) => ({
