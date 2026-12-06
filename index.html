@@ -16,8 +16,8 @@
    PICTURE: ilustrovaná dedina (polia, strechy, veža) s panelom "Dnes"
    COLOUR and TYPE: hlboká modrá + pšeničná žltá + červená strechy; Montserrat + Source Sans 3
    LAYOUT: hero s dnešným prehľadom, potom pásy: dôležité, oznamy, odpad, akcie, remeselníci, komunita, info */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1510);--ink:light-dark(#17201b,#eef2f5);--mut:light-dark(#55605a,#a7b2bb);--line:light-dark(#e3e6e4,#25313d);--card:light-dark(#f5f3ea,#16211a);--blue:light-dark(#19432b,#9fd56a);--deep:#19432b;--wheat:#5e9a1e;--roof:#e07a3f;--wheat-soft:light-dark(#f2f6ea,#1a2a1c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0e1510);--ink:light-dark(#17201b,#eef2f5);--mut:light-dark(#55605a,#a7b2bb);--line:light-dark(#e3e6e4,#25313d);--card:light-dark(#f5f3ea,#16211a);--blue:light-dark(#19432b,#9fd56a);--deep:#19432b;--wheat:#5e9a1e;--roof:#e07a3f;--wheat-soft:light-dark(#f2f6ea,#1a2a1c)}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
@@ -46,6 +46,16 @@ header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
 .today small{display:block;color:var(--mut);font-size:14px}.today b{font:600 18px Montserrat,sans-serif;display:block;line-height:1.25}
 .big{font:800 32px Montserrat,sans-serif;white-space:nowrap}
 @media(max-width:900px){.today{grid-template-columns:minmax(0,1fr)}}
+.welcome{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;padding:22px 0 18px}
+.wt{font-size:clamp(26px,3.4vw,36px);color:var(--deep)}.welcome .sub{margin:6px 0 0}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(84px,1fr));gap:8px}
+.qb{display:grid;justify-items:center;gap:6px;padding:12px 10px;border-radius:14px;background:var(--bg);color:var(--deep);text-decoration:none;font:600 14px Montserrat,sans-serif;box-shadow:0 1px 0 var(--line),0 2px 10px #19432b14}
+.qb svg{width:30px;height:30px;fill:var(--wheat)}.qb:hover{background:var(--deep);color:#fff}.qb:hover svg{fill:#fff}
+@media(max-width:900px){.welcome{grid-template-columns:minmax(0,1fr)}}
+/* autobus */
+.bus{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.bus .card{gap:10px}.bus .btn{width:100%}
+.stops{display:flex;flex-wrap:wrap;gap:8px}
 /* počasie */
 .days{display:grid;grid-template-columns:repeat(7,minmax(84px,1fr));gap:8px;overflow-x:auto}
 .day{background:var(--card);border-radius:12px;padding:12px 8px;text-align:center}.day .t{font:600 18px Montserrat,sans-serif;white-space:nowrap}.day small{color:var(--mut);display:block;font-size:14px}
@@ -97,14 +107,15 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
 <body>
 <header><div class="nav">
  <a class="logo" href="#"><img src="assets/logo.jpg" alt="" width="40" height="40" style="border-radius:50%;background:#fff">Nový Cabaj</a>
- <nav class="scroll" aria-label="Sekcie"><a href="#oznamy">Oznamy</a><a href="#odpad">Odpad</a><a href="#akcie">Akcie</a><a href="#remeselnici">Remeselníci</a><a href="#susedia">Darujem a zbierky</a><a href="#komunita">Komunita</a><a href="#info">Info</a></nav>
+ <nav class="scroll" aria-label="Sekcie"><a href="#autobus">Autobus</a><a href="#susedia">Darujem</a><a href="#oznamy">Oznamy</a><a href="#odpad">Odpad</a><a href="#akcie">Akcie</a><a href="#remeselnici">Remeselníci</a><a href="#komunita">Komunita</a><a href="#info">Info</a></nav>
 </div></header>
 
 <section class="hero">
  <h1 class="sr">Nový Cabaj</h1>
  <picture><source media="(max-width:700px)" srcset="assets/banner-900.jpg"><img class="banner" src="assets/banner.jpg" alt="Letecký pohľad na Nový Cabaj s logom novycabaj.sk" width="1600" height="667"></picture>
  <div class="wrap">
-  <p class="sub">Všetko, čo sa deje u nás a v okolí, na jednom mieste. Aktualizuje sa samo každú hodinu.</p>
+  <div class="welcome"><div><h2 class="wt">Vitajte v Novom Cabaji</h2><p class="sub">Autobusy, odpad, oznamy obce, remeselníci a susedská pomoc na jednom mieste. Aktualizuje sa samo každú hodinu.</p></div>
+  <nav class="quick" aria-label="Rýchle odkazy"><a class="qb" href="#autobus"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><rect x="6.5" y="6" width="11" height="5" rx="1" fill="#fff"/><circle cx="8" cy="15" r="1.3" fill="#fff"/><circle cx="16" cy="15" r="1.3" fill="#fff"/><rect x="6" y="18" width="3" height="3" rx="1"/><rect x="15" y="18" width="3" height="3" rx="1"/></svg>Autobus</a><a class="qb" href="#odpad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 14H7.2z"/><rect x="4" y="4" width="16" height="3" rx="1"/><rect x="9" y="2" width="6" height="2" rx="1"/></svg>Odpad</a><a class="qb" href="#susedia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Darujem</a><a class="qb" href="#remeselnici"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3a5 5 0 0 0-4.6 6.9L3 16.8 7.2 21l6.9-6.9A5 5 0 0 0 21 9.5l-3 3-3.5-1-1-3.5 3-3a5 5 0 0 0-2-.5z"/></svg>Remeselníci</a></nav></div>
   <aside class="today" aria-label="Dnes v Novom Cabaji">
   <div class="row"><div class="ic" id="wIcon"></div><div><small>Počasie teraz</small><span class="big" id="wNow">–</span><small id="wTxt"></small></div></div>
   <div class="row"><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 9h14l-1.5 18h-11z" fill="#5e9a1e"/><rect x="6" y="5" width="18" height="4" rx="1" fill="#19432b"/></svg></div><div><small>Najbližší vývoz odpadu</small><b id="nextWaste">–</b><small id="nextWasteDate"></small></div></div>
@@ -118,9 +129,38 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
  <div class="days scroll" id="days"></div>
 </div></section>
 
+<section class="band alt-band" id="autobus"><div class="wrap">
+ <h2>Autobus</h2><p class="lead">Zastávky Nový Cabaj, Muškátová a Orgovánová. Do Nitry na autobusovú stanicu je to 8 až 11 minút linkami ARRIVA 403422, 403423 a 403425. Časy sú vždy aktuálne podľa cestovného poriadku na cp.sk.</p>
+ <div class="bus">
+  <article class="card"><h3>Do Nitry</h3><p class="meta" style="white-space:normal;margin:0">Najbližšie spoje zo zastávky Nový Cabaj na autobusovú stanicu Nitra.</p><a class="btn" href="https://cp.sk/vlakbus/spojenie/vysledky/?f=Cabaj-%C4%8C%C3%A1por%2C%2CNov%C3%BD%20Cabaj&t=Nitra%2C%2CAS">Najbližšie spoje do Nitry</a></article>
+  <article class="card"><h3>Z Nitry domov</h3><p class="meta" style="white-space:normal;margin:0">Spoje z autobusovej stanice Nitra na zastávku Nový Cabaj.</p><a class="btn" href="https://cp.sk/vlakbus/spojenie/vysledky/?f=Nitra%2C%2CAS&t=Cabaj-%C4%8C%C3%A1por%2C%2CNov%C3%BD%20Cabaj">Spoje z Nitry</a></article>
+  <article class="card"><h3>Odchody zo zastávky</h3><p class="meta" style="white-space:normal;margin:0">Všetky odchody (Nitra, Šaľa, Veľká Dolina, Sereď).</p><div class="stops"><a class="btn alt" href="https://cp.sk/vlakbus/odchody/vysledky/?f=Cabaj-%C4%8C%C3%A1por%2C%2CNov%C3%BD%20Cabaj">Nový Cabaj</a><a class="btn alt" href="https://cp.sk/vlakbus/odchody/vysledky/?f=Cabaj-%C4%8C%C3%A1por%2C%2CMu%C5%A1k%C3%A1tov%C3%A1">Muškátová</a><a class="btn alt" href="https://cp.sk/vlakbus/odchody/vysledky/?f=Cabaj-%C4%8C%C3%A1por%2C%2COrgov%C3%A1nov%C3%A1">Orgovánová</a></div></article>
+ </div>
+ <div id="busNews" style="margin-top:14px"></div>
+</div></section>
+
 <section class="band" id="dolezite" style="padding-top:0"><div class="wrap">
  <h2>Dôležité</h2><p class="lead">Akcie, upozornenia a zmeny v doprave z oznamov obce. Rovnaké oznamy idú automaticky aj na našu Facebook stránku.</p>
  <div class="grid3" id="hot"></div>
+</div></section>
+
+<section class="band" id="susedia"><div class="wrap dir">
+ <div>
+  <h2>Susedia susedom</h2><p class="lead">Darujte, vymeňte alebo požičajte veci susedom a pomôžte rodinám v núdzi. Inzerát vidia všetci z Nového Cabaja a okolia a po 30 dňoch sám zmizne.</p>
+  <div class="chips sm" id="adTypes" role="group" aria-label="Typ inzerátu"></div>
+  <div id="zbierky"></div>
+  <div id="ads" class="dlist"></div>
+ </div>
+ <details class="addbox"><summary class="btn alt">+ Pridať inzerát alebo zbierku</summary><form id="adForm" novalidate>
+  <h3>Pridať inzerát alebo zbierku</h3>
+  <label>Čo chcete urobiť<select id="aType"></select></label>
+  <label>Názov<input id="aTitle" required maxlength="80" placeholder="napr. Detské oblečenie 98–110"></label>
+  <label>Popis<textarea id="aText" rows="3" maxlength="500" placeholder="Stav, kde si to vyzdvihnúť, dokedy"></textarea></label>
+  <label>Kontakt (telefón alebo e-mail)<input id="aContact" required autocomplete="tel"></label>
+  <button class="btn" type="submit">Pridať</button>
+  <p class="note">Inzerát sa po potvrdení e-mailu zverejní sám a po 30 dňoch zmizne. Zbierky pre deti a rodiny sa zverejnia aj na Facebook stránke. Predaj patrí do bazára na Facebooku, tu len zadarmo alebo výmenou.</p>
+  <div id="adMsg" aria-live="polite"></div>
+ </form></details>
 </div></section>
 
 <section class="band" id="oznamy"><div class="wrap">
@@ -161,24 +201,7 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
  </form></details>
 </div></section>
 
-<section class="band" id="susedia"><div class="wrap dir">
- <div>
-  <h2>Susedia susedom</h2><p class="lead">Darujte, vymeňte alebo požičajte veci susedom a pomôžte rodinám v núdzi. Inzerát vidia všetci z Nového Cabaja a okolia a po 30 dňoch sám zmizne.</p>
-  <div class="chips sm" id="adTypes" role="group" aria-label="Typ inzerátu"></div>
-  <div id="zbierky"></div>
-  <div id="ads" class="dlist"></div>
- </div>
- <details class="addbox"><summary class="btn alt">+ Pridať inzerát alebo zbierku</summary><form id="adForm" novalidate>
-  <h3>Pridať inzerát alebo zbierku</h3>
-  <label>Čo chcete urobiť<select id="aType"></select></label>
-  <label>Názov<input id="aTitle" required maxlength="80" placeholder="napr. Detské oblečenie 98–110"></label>
-  <label>Popis<textarea id="aText" rows="3" maxlength="500" placeholder="Stav, kde si to vyzdvihnúť, dokedy"></textarea></label>
-  <label>Kontakt (telefón alebo e-mail)<input id="aContact" required autocomplete="tel"></label>
-  <button class="btn" type="submit">Pridať</button>
-  <p class="note">Inzerát sa po potvrdení e-mailu zverejní sám a po 30 dňoch zmizne. Zbierky pre deti a rodiny sa zverejnia aj na Facebook stránke. Predaj patrí do bazára na Facebooku, tu len zadarmo alebo výmenou.</p>
-  <div id="adMsg" aria-live="polite"></div>
- </form></details>
-</div></section>
+
 
 <section class="band" id="komunita"><div class="wrap">
  <div class="fb">
@@ -266,6 +289,8 @@ Promise.all(['oznamy','odpad','pocasie','facebook','stav'].map(load)).then(([oz,
  if (st) { const d = new Date(st.aktualizovane); $('#upd').textContent = `Posledná automatická aktualizácia: ${d.toLocaleString('sk-SK', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'})}`; }
 });
 
+// autobus: posledná zmena v doprave z oznamov obce
+load('oznamy').then(oz => { const d = (oz||[]).filter(o => o.kategoria === 'doprava').sort((a,b) => b.date.localeCompare(a.date))[0]; if (d) $('#busNews').innerHTML = `<p class="note" style="font-size:15px"><span class="tag doprava">Doprava</span> <a href="${esc(d.link)}">${esc(d.title)}</a> · ${fmt(d.date)}</p>`; });
 // remeselníci
 const CATS = ['Elektrikár','Inštalatér','Murár','Obkladač','Maliar','Stolár','Strechy a klampiari','Záhradník','Kúrenie a klíma','Autoservis','Kaderníctvo','Kozmetika','Upratovanie','Doprava a sťahovanie','Účtovníctvo','Iné'];
 $('#rCat').innerHTML = CATS.map(c => `<option>${c}</option>`).join('');
