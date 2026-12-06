@@ -318,7 +318,7 @@ Promise.all(['oznamy','odpad','pocasie','facebook','stav'].map(load)).then(([oz,
 // autobus: posledná zmena v doprave z oznamov obce
 load('oznamy').then(oz => { const d = (oz||[]).filter(o => o.kategoria === 'doprava').sort((a,b) => b.date.localeCompare(a.date))[0]; if (d) $('#busNews').innerHTML = `<p class="note" style="font-size:15px"><span class="tag doprava">Doprava</span> <a href="${esc(d.link)}">${esc(d.title)}</a> · ${fmt(d.date)}</p>`; });
 // upozornenia (OneSignal web push) – App ID doplniť po založení účtu
-const ONESIGNAL_APP_ID = '';
+const ONESIGNAL_APP_ID = 'eb71860a-b3e8-4e66-93f1-3f8df286f0f9';
 const pushMsg = t => $('#pushMsg').textContent = t;
 let osReady = null;
 if (ONESIGNAL_APP_ID) {
