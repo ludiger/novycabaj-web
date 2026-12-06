@@ -64,9 +64,9 @@ async function writeJson(name, data) {
 }
 
 // ---------- pravidlá: čo sa týka Nového Cabaja ----------
-// Nový Cabaj a jeho ulice (podľa mapy od Luba): Nový Cabaj, Muškátová, Púpavová, Ružová, Tulipánová, Narcisová.
+// Nový Cabaj a jeho ulice (podľa mapy od Luba): Nový Cabaj, Muškátová, Púpavová, Ružová, Tulipánová, Narcisová, Orgovánová.
 // Ulice sa hľadajú s veľkým písmenom (v oznamoch ide o názov ulice) a vo všetkých pádoch.
-const NOVY_RE = [/nov(ý|ého|om|ému|ým)\s+cabaj/i, /(?<!\p{L})(Muškátov|Púpavov|Ružov|Tulipánov|Narcisov)(á|ej|ú|ou|ých)(?!\p{L})/u];
+const NOVY_RE = [/nov(ý|ého|om|ému|ým)\s+cabaj/i, /(?<!\p{L})(Muškátov|Púpavov|Ružov|Tulipánov|Narcisov|Orgovánov)(á|ej|ú|ou|ých)(?!\p{L})/u];
 const NOVY = { test: t => NOVY_RE.some(re => re.test(t)) };
 // "Čápor" samostatne (nie v názve obce Cabaj-Čápor) = týka sa len časti Čápor
 const lenCapor = t => { const r = t.replace(/cabaj\s*-\s*čápor\w*/gi, ''); return /čápor/i.test(r) && !/cabaj/i.test(r); };
