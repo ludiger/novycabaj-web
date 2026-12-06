@@ -1,0 +1,30 @@
+name: Test Facebooku
+
+on:
+  workflow_dispatch:
+    inputs:
+      rezim:
+        description: 'overit = len skontrolovať prepojenie, zverejnit = poslať skúšobný príspevok'
+        type: choice
+        default: overit
+        options: [overit, zverejnit]
+      text:
+        description: 'Text príspevku (nepovinné)'
+        required: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test prepojenia s Facebookom
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          REZIM: ${{ inputs.rezim }}
+          TEXT: ${{ inputs.text }}
+        run: node scripts/test-fb.mjs
