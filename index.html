@@ -128,6 +128,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:700px){.scroll{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:24px}}
 @media(max-width:560px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.qb{grid-template-columns:28px minmax(0,1fr);justify-items:start;align-items:center;gap:10px;padding:14px;text-align:left;font-size:15px}.qb svg{width:26px;height:26px}}
 .cookie{box-sizing:border-box}.cookie .cb .btn{min-width:0}
+.biz.top{border:2px solid var(--wheat);background:var(--wheat-soft)}.tag.odp{background:var(--wheat);color:#fff}
 </style>
 </head>
 <body>
@@ -430,7 +431,8 @@ load('remeselnici').then(d => {
   const l = Z.filter(z => (!kat || z.kategoria === kat) && (!q || `${z.nazov} ${z.cinnost} ${z.kategoria} ${z.adresa}`.toLowerCase().includes(q)));
   if (!l.length) { $('#dirList').innerHTML = `<div class="empty" style="grid-column:1/-1">${q ? `Pre „${esc(q)}“ zatiaľ nemáme záznam.` : 'Žiadne záznamy.'} Poznáte niekoho? Pridajte ho formulárom.</div>`; return; }
   let last = '';
-  $('#dirList').innerHTML = l.map(z => { const g = !kat && z.kategoria !== last ? `<div class="dgroup">${esc(last = z.kategoria)}</div>` : ''; return g + `<div class="biz">${z.novyCabaj ? '<span class="tag novy">Nový Cabaj</span>' : ''}<b>${esc(z.nazov)}</b><span class="meta">${esc(z.cinnost)} · ${esc(z.adresa)}</span>${z.telefon ? `<a class="tel" href="tel:${esc(z.telefon.replace(/\s/g,''))}">${esc(z.telefon)}</a>` : ''}<span class="meta">${z.hodnotenie ? `★ ${esc(z.hodnotenie)} · ` : ''}<a href="${esc(z.odkaz)}">${esc(z.zdroj)}</a></span></div>`; }).join('');
+  if (!kat && !q) { const top = l.filter(z => z.odporucane); if (top.length) { l.splice(0, l.length, ...top.map(z => ({...z, _top: 1})), ...l.filter(z => !z.odporucane)); } } else l.sort((a, b) => (b.odporucane ? 1 : 0) - (a.odporucane ? 1 : 0));
+  $('#dirList').innerHTML = l.map(z => { const grp = z._top ? 'Odporúčame' : z.kategoria; const g = !kat && grp !== last ? `<div class="dgroup">${esc(last = grp)}</div>` : ''; return g + `<div class="biz${z.odporucane ? ' top' : ''}">${z.odporucane ? '<span class="tag odp">★ Odporúčané</span>' : ''}${z.novyCabaj ? '<span class="tag novy">Nový Cabaj</span>' : ''}<b>${esc(z.nazov)}</b><span class="meta">${esc(z.cinnost)} · ${esc(z.adresa)}</span>${z.telefon ? `<a class="tel" href="tel:${esc(z.telefon.replace(/\s/g,''))}">${esc(z.telefon)}</a>` : ''}<span class="meta">${z.hodnotenie ? `★ ${esc(z.hodnotenie)} · ` : ''}<a href="${esc(z.odkaz)}">${esc(z.zdroj)}</a></span></div>`; }).join('');
  };
  $('#cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; kat = b.dataset.k; $('#cats').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
  $('#q').addEventListener('input', draw);
