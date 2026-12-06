@@ -1,13 +1,19 @@
 {
+ "id": "/",
  "name": "Nový Cabaj",
  "short_name": "Nový Cabaj",
- "start_url": "/",
+ "description": "Oznamy obce, odpad, autobusy, akcie a susedská pomoc v Novom Cabaji.",
+ "start_url": "/?zdroj=plocha",
+ "scope": "/",
  "display": "standalone",
+ "orientation": "portrait",
  "background_color": "#ffffff",
  "theme_color": "#19432b",
  "lang": "sk",
  "icons": [
-  {"src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
-  {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "/assets/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+  {"src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
  ]
 }

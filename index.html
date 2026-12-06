@@ -104,6 +104,7 @@ form{display:grid;gap:12px;align-content:start;align-self:start;background:var(-
 label{font-weight:600;font-size:15px;display:grid;gap:4px}
 input,select,textarea{font:16px "Source Sans 3",sans-serif;padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .note{font-size:14px;color:var(--mut);margin:0}
+.plocha{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}.plocha h3{margin:0 0 6px}.plocha .kroky{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}.plocha .krok{background:var(--bg);border-radius:12px;padding:16px 18px;border:2px solid transparent}.plocha .krok.moj{border-color:var(--wheat)}.plocha .krok h4{margin:0 0 8px;font:700 16px Montserrat,sans-serif;color:var(--deep)}.plocha ol{margin:0;padding-left:20px;line-height:1.6}.plocha .ja{display:none;font:600 12px "Source Sans 3",sans-serif;background:var(--wheat);color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px}.plocha .moj .ja{display:inline-block}#installBtn{display:none;margin-top:12px}
 .ok{background:#2f7d4f;color:#fff;padding:12px 14px;border-radius:8px}
 /* komunita a info */
 .fb{background:var(--deep);color:#fff;border-radius:16px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}.fb p{color:#dfe8f1;margin:8px 0 0}
@@ -224,7 +225,26 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
     <label><input type="checkbox" value="odpad"> Pripomienka vývozu odpadu (večer predtým)</label>
    </div>
    <button class="btn" type="button" id="pushBtn" style="margin-top:12px">Zapnúť upozornenia</button>
-   <p class="note" id="pushMsg" aria-live="polite" style="margin-top:8px">Na iPhone najprv v Safari ťuknite na Zdieľať → Pridať na plochu a otvorte web z plochy.</p>
+   <p class="note" id="pushMsg" aria-live="polite" style="margin-top:8px">Funguje na Androide v Chrome aj v počítači. Na iPhone si web najprv pridajte na plochu (návod nižšie).</p>
+  </div>
+ </div>
+ <div class="plocha" id="plocha">
+  <h3>Ako si dať Nový Cabaj na plochu</h3>
+  <p class="note" style="font-size:15px">Web sa potom otvára ako aplikácia, jedným ťuknutím na ikonu. Nič sa neinštaluje z obchodu a nič to nestojí.</p>
+  <button class="btn" type="button" id="installBtn">Pridať Nový Cabaj na plochu</button>
+  <div class="kroky">
+   <div class="krok" id="krokIos"><h4>iPhone a iPad <span class="ja">váš telefón</span></h4><ol>
+    <li>Otvorte <b>novycabaj.sk</b> v prehliadači <b>Safari</b>.</li>
+    <li>Dole ťuknite na ikonu <b>Zdieľať</b> (štvorček so šípkou hore).</li>
+    <li>Posuňte ponuku nižšie a zvoľte <b>Pridať na plochu</b>, potom <b>Pridať</b>.</li>
+    <li>Otvorte Nový Cabaj <b>z ikony na ploche</b> a ťuknite na <b>Zapnúť upozornenia</b> → <b>Povoliť</b>.</li>
+   </ol><p class="note" style="margin-top:8px">Upozornenia na iPhone fungujú od iOS 16.4 a len z ikony na ploche.</p></div>
+   <div class="krok" id="krokAnd"><h4>Android <span class="ja">váš telefón</span></h4><ol>
+    <li>Otvorte <b>novycabaj.sk</b> v prehliadači <b>Chrome</b>.</li>
+    <li>Vpravo hore ťuknite na <b>⋮</b> (tri bodky).</li>
+    <li>Zvoľte <b>Pridať na plochu</b> alebo <b>Inštalovať aplikáciu</b> a potvrďte.</li>
+    <li>Upozornenia môžete zapnúť hneď v Chrome, ikona na ploche na to nie je potrebná.</li>
+   </ol></div>
   </div>
  </div>
 </div></section>
@@ -322,10 +342,23 @@ const ONESIGNAL_APP_ID = 'eb71860a-b3e8-4e66-93f1-3f8df286f0f9';
 const pushMsg = t => $('#pushMsg').textContent = t;
 let osReady = null;
 if (ONESIGNAL_APP_ID) {
- osReady = new Promise(res => { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async OS => { await OS.init({ appId: ONESIGNAL_APP_ID }); res(OS); }); });
+ osReady = new Promise(res => { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async OS => { await OS.init({ appId: ONESIGNAL_APP_ID, notifyButton: { enable: false }, welcomeNotification: { disable: false, title: 'Nový Cabaj', message: 'Ďakujeme! Upozornenia máte zapnuté.' },
+  promptOptions: { autoPrompt: false, actionMessage: 'Chcete dostávať upozornenia o akciách, zbierkach a odvoze odpadu v Novom Cabaji?', acceptButtonText: 'Povoliť', cancelButtonText: 'Nie, ďakujem',
+   slidedown: { prompts: [{ type: 'push', autoPrompt: false, text: { actionMessage: 'Chcete dostávať upozornenia o akciách, zbierkach a odvoze odpadu v Novom Cabaji?', acceptButton: 'Povoliť', cancelButton: 'Nie, ďakujem' } }] } } }); res(OS); }); });
  const sc = document.createElement('script'); sc.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sc.defer = true; document.head.appendChild(sc);
  osReady.then(OS => { const t = OS.User.getTags ? OS.User.getTags() : null; if (t && Object.keys(t).length) { $('#topics').querySelectorAll('input').forEach(i => i.checked = t[i.value] === '1'); if (OS.Notifications.permission) { $('#pushBtn').textContent = 'Uložiť výber'; pushMsg('Upozornenia máte zapnuté.'); } } });
 }
+// návod na plochu: zvýrazniť zariadenie, inštalačné tlačidlo pre Android
+const isIos = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAnd = /Android/i.test(navigator.userAgent);
+const naPloche = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (isIos) $('#krokIos').classList.add('moj'); if (isAnd) $('#krokAnd').classList.add('moj');
+if (naPloche) $('#plocha').style.display = 'none';
+if (isIos && !naPloche) pushMsg('Na iPhone si web najprv pridajte na plochu (návod nižšie) a upozornenia zapnite až z ikony na ploche.');
+let instal = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal = e; $('#installBtn').style.display = 'inline-flex'; });
+$('#installBtn').addEventListener('click', async () => { if (!instal) return; instal.prompt(); await instal.userChoice; instal = null; $('#installBtn').style.display = 'none'; });
+addEventListener('appinstalled', () => { $('#installBtn').style.display = 'none'; });
 $('#pushBtn').addEventListener('click', async () => {
  if (!osReady) { pushMsg('Upozornenia spustíme v najbližších dňoch. Dovtedy sledujte našu Facebook stránku.'); return; }
  try {
