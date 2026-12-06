@@ -1,0 +1,34 @@
+name: Test upozornení
+
+on:
+  workflow_dispatch:
+    inputs:
+      tema:
+        description: 'Komu poslať'
+        type: choice
+        default: vsetci
+        options: [vsetci, akcie, zbierky, darujem, oznamy, odpad]
+      nadpis:
+        description: 'Nadpis (nepovinné)'
+        required: false
+      text:
+        description: 'Text (nepovinné)'
+        required: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Poslať skúšobné upozornenie
+        env:
+          ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          TEMA: ${{ inputs.tema }}
+          NADPIS: ${{ inputs.nadpis }}
+          TEXT: ${{ inputs.text }}
+        run: node scripts/test-push.mjs

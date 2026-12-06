@@ -63,7 +63,7 @@ header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
 .stops .btn{flex:1 0 auto;padding:10px 6px;font-size:14px;white-space:nowrap}
 .stops{display:flex;flex-wrap:wrap;gap:8px}
 .notif{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;background:var(--wheat-soft);border-radius:16px;padding:clamp(18px,3vw,32px)}
-.topics{display:grid;gap:6px}.topics label{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px;min-height:40px}.topics input{width:22px;height:22px;min-height:0;accent-color:var(--wheat)}
+.topics{display:grid;gap:6px}.topics label{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px;min-height:40px}.topics input{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;min-height:0;padding:0;margin:0;border:2px solid #8a9a8f;border-radius:6px;background:#fff;display:inline-grid;place-content:center;cursor:pointer}.topics input:checked{background:var(--wheat);border-color:var(--wheat)}.topics input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 @media(max-width:800px){.notif{grid-template-columns:minmax(0,1fr)}}
 /* počasie */
 .days{display:grid;grid-template-columns:repeat(7,minmax(84px,1fr));gap:8px;overflow-x:auto}
