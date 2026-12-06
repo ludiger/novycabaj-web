@@ -2,7 +2,7 @@ name: Aktualizácia dát
 
 on:
   schedule:
-    - cron: '17 * * * *'   # každú hodinu
+    - cron: '7 * * * *'    # každú hodinu
   workflow_dispatch: {}     # ručné spustenie v záložke Actions
   push:
     paths: ['data/raw/**']  # zberač na Macu nahral nové RSS
