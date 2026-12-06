@@ -1,0 +1,13 @@
+{
+ "name": "Nový Cabaj",
+ "short_name": "Nový Cabaj",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#19432b",
+ "lang": "sk",
+ "icons": [
+  {"src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+  {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
+ ]
+}

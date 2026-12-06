@@ -177,6 +177,56 @@ async function facebookZverejni(oznamyList) {
   await writeJson('fb-stav.json', stav);
 }
 
+
+// ---------- 5. Upozornenia do mobilu (OneSignal) ----------
+async function posliPush(tema, nadpis, text, url) {
+  const { ONESIGNAL_APP_ID: app, ONESIGNAL_API_KEY: key } = process.env;
+  if (!app || !key) return false;
+  const r = await fetch('https://api.onesignal.com/notifications?c=push', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Key ${key}` },
+    body: JSON.stringify({ app_id: app, isAnyWeb: true, filters: [{ field: 'tag', key: tema, relation: '=', value: '1' }],
+      headings: { en: nadpis, sk: nadpis }, contents: { en: text || nadpis, sk: text || nadpis }, url: url || 'https://novycabaj.sk' }),
+  });
+  if (!r.ok) { log('push chyba', r.status, await r.text()); return false; }
+  log('push:', tema, nadpis); return true;
+}
+async function upozornenia(oznamyList, odpadList) {
+  if (!process.env.ONESIGNAL_APP_ID || !process.env.ONESIGNAL_API_KEY) return;
+  const stav = await readJson('push-stav.json', { odoslane: [] });
+  const prvyBeh = stav.odoslane.length === 0;
+  const novy = id => !stav.odoslane.includes(id);
+  const hotovo = id => stav.odoslane.push(id);
+  // nové oznamy obce
+  for (const o of oznamyList || []) {
+    const id = 'oz:' + o.id; if (!novy(id)) continue;
+    if (!prvyBeh && (o.kategoria === 'akcia' || o.dolezite || o.novyCabaj)) {
+      const tema = o.kategoria === 'akcia' ? 'akcie' : 'oznamy';
+      const kedy = o.datumAkcie ? ` (${o.datumAkcie.split('-').reverse().join('.')})` : '';
+      await posliPush(tema, o.title + kedy, o.text || 'Nový oznam obce', 'https://novycabaj.sk/#' + (tema === 'akcie' ? 'akcie' : 'oznamy'));
+    }
+    hotovo(id);
+  }
+  // nové inzeráty a zbierky
+  const inz = (await readJson('inzeraty.json', { inzeraty: [] })).inzeraty || [];
+  for (const a of inz) {
+    const id = 'inz:' + (a.id || a.nazov); if (!novy(id)) continue;
+    if (!prvyBeh && (a.typ === 'zbierka' || a.typ === 'darujem'))
+      await posliPush(a.typ === 'zbierka' ? 'zbierky' : 'darujem', (a.typ === 'zbierka' ? 'Zbierka: ' : 'Darujem: ') + a.nazov, a.popis || '', 'https://novycabaj.sk/#susedia');
+    hotovo(id);
+  }
+  // pripomienka vývozu odpadu večer pred dňom vývozu (18:00 – 19:59 miestneho času)
+  const teraz = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Bratislava' }));
+  if (teraz.getHours() >= 18 && teraz.getHours() < 20) {
+    const zajtra = new Date(teraz); zajtra.setDate(zajtra.getDate() + 1);
+    const z = `${zajtra.getFullYear()}-${String(zajtra.getMonth() + 1).padStart(2, '0')}-${String(zajtra.getDate()).padStart(2, '0')}`;
+    const druhy = (odpadList || []).filter(w => w.date === z).map(w => w.druh);
+    const id = 'odpad:' + z;
+    if (druhy.length && novy(id)) { await posliPush('odpad', `Zajtra sa vyváža: ${druhy.join(' + ')}`, 'Nádobu vyložte dnes večer.', 'https://novycabaj.sk/#odpad'); hotovo(id); }
+  }
+  stav.odoslane = stav.odoslane.slice(-1000);
+  await writeJson('push-stav.json', stav);
+}
+
 // ---------- beh ----------
 async function krok(nazov, fn, subor) {
   try {
@@ -198,6 +248,7 @@ const vysledky = [
 ];
 const oz = vysledky[0];
 if (oz.ok) await facebookZverejni(oz.data).catch(e => log('FB:', e.message));
+await upozornenia(oz.ok ? oz.data : null, vysledky[1].ok ? vysledky[1].data : null).catch(e => log('push:', e.message));
 
 await writeJson('stav.json', {
   aktualizovane: new Date().toISOString(),

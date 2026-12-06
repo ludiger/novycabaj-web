@@ -6,6 +6,10 @@
 <title>Nový Cabaj</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#19432b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nový Cabaj">
 <meta property="og:image" content="https://novycabaj.sk/assets/banner.jpg">
 <meta name="description" content="Susedský web pre Nový Cabaj a okolie: oznamy obce, vývoz odpadu, akcie, počasie a miestni remeselníci. Aktualizuje sa automaticky.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +60,9 @@ header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
 .bus{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .bus .card{gap:10px}.bus .btn{width:100%}
 .stops{display:flex;flex-wrap:wrap;gap:8px}
+.notif{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;background:var(--wheat-soft);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.topics{display:grid;gap:6px}.topics label{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px;min-height:40px}.topics input{width:22px;height:22px;min-height:0;accent-color:var(--wheat)}
+@media(max-width:800px){.notif{grid-template-columns:minmax(0,1fr)}}
 /* počasie */
 .days{display:grid;grid-template-columns:repeat(7,minmax(84px,1fr));gap:8px;overflow-x:auto}
 .day{background:var(--card);border-radius:12px;padding:12px 8px;text-align:center}.day .t{font:600 18px Montserrat,sans-serif;white-space:nowrap}.day small{color:var(--mut);display:block;font-size:14px}
@@ -107,7 +114,7 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
 <body>
 <header><div class="nav">
  <a class="logo" href="#"><img src="assets/logo.jpg" alt="" width="40" height="40" style="border-radius:50%;background:#fff">Nový Cabaj</a>
- <nav class="scroll" aria-label="Sekcie"><a href="#autobus">Autobus</a><a href="#susedia">Darujem</a><a href="#oznamy">Oznamy</a><a href="#odpad">Odpad</a><a href="#akcie">Akcie</a><a href="#remeselnici">Remeselníci</a><a href="#komunita">Komunita</a><a href="#info">Info</a></nav>
+ <nav class="scroll" aria-label="Sekcie"><a href="#autobus">Autobus</a><a href="#susedia">Darujem</a><a href="#oznamy">Oznamy</a><a href="#odpad">Odpad</a><a href="#akcie">Akcie</a><a href="#remeselnici">Remeselníci</a><a href="#upozornenia">Upozornenia</a><a href="#komunita">Komunita</a><a href="#info">Info</a></nav>
 </div></header>
 
 <section class="hero">
@@ -203,6 +210,23 @@ footer{background:var(--deep);color:#c9d6e2;font-size:15px}footer a{color:#fff}
 
 
 
+<section class="band" id="upozornenia"><div class="wrap">
+ <div class="notif">
+  <div><h2>Upozornenia do mobilu</h2><p class="lead" style="margin-bottom:0">Vyberte si, o čom chcete vedieť. Upozornenie príde samo, keď obec ohlási akciu, niekto niečo daruje alebo zajtra vyvážajú odpad.</p></div>
+  <div>
+   <div class="topics" id="topics">
+    <label><input type="checkbox" value="akcie" checked> Akcie v obci</label>
+    <label><input type="checkbox" value="zbierky" checked> Zbierky pre rodiny a deti</label>
+    <label><input type="checkbox" value="darujem"> Niekto niečo daruje</label>
+    <label><input type="checkbox" value="oznamy" checked> Dôležité oznamy a doprava</label>
+    <label><input type="checkbox" value="odpad"> Pripomienka vývozu odpadu (večer predtým)</label>
+   </div>
+   <button class="btn" type="button" id="pushBtn" style="margin-top:12px">Zapnúť upozornenia</button>
+   <p class="note" id="pushMsg" aria-live="polite" style="margin-top:8px">Na iPhone najprv v Safari ťuknite na Zdieľať → Pridať na plochu a otvorte web z plochy.</p>
+  </div>
+ </div>
+</div></section>
+
 <section class="band" id="komunita"><div class="wrap">
  <div class="fb">
   <div><h2 style="color:#fff">Sme aj na Facebooku</h2><p>Bazár, odporúčania na remeselníkov, straty a nálezy, susedská pomoc. Dôležité oznamy z obce sa tam objavia automaticky.</p></div>
@@ -291,6 +315,27 @@ Promise.all(['oznamy','odpad','pocasie','facebook','stav'].map(load)).then(([oz,
 
 // autobus: posledná zmena v doprave z oznamov obce
 load('oznamy').then(oz => { const d = (oz||[]).filter(o => o.kategoria === 'doprava').sort((a,b) => b.date.localeCompare(a.date))[0]; if (d) $('#busNews').innerHTML = `<p class="note" style="font-size:15px"><span class="tag doprava">Doprava</span> <a href="${esc(d.link)}">${esc(d.title)}</a> · ${fmt(d.date)}</p>`; });
+// upozornenia (OneSignal web push) – App ID doplniť po založení účtu
+const ONESIGNAL_APP_ID = '';
+const pushMsg = t => $('#pushMsg').textContent = t;
+let osReady = null;
+if (ONESIGNAL_APP_ID) {
+ osReady = new Promise(res => { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async OS => { await OS.init({ appId: ONESIGNAL_APP_ID }); res(OS); }); });
+ const sc = document.createElement('script'); sc.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sc.defer = true; document.head.appendChild(sc);
+ osReady.then(OS => { const t = OS.User.getTags ? OS.User.getTags() : null; if (t && Object.keys(t).length) { $('#topics').querySelectorAll('input').forEach(i => i.checked = t[i.value] === '1'); if (OS.Notifications.permission) { $('#pushBtn').textContent = 'Uložiť výber'; pushMsg('Upozornenia máte zapnuté.'); } } });
+}
+$('#pushBtn').addEventListener('click', async () => {
+ if (!osReady) { pushMsg('Upozornenia spustíme v najbližších dňoch. Dovtedy sledujte našu Facebook stránku.'); return; }
+ try {
+  const OS = await osReady;
+  if (!OS.Notifications.isPushSupported()) { pushMsg('Tento prehliadač upozornenia nepodporuje. Na iPhone najprv pridajte web na plochu.'); return; }
+  await OS.Notifications.requestPermission();
+  if (!OS.Notifications.permission) { pushMsg('Upozornenia sú v prehliadači zablokované. Povoľte ich v nastaveniach prehliadača.'); return; }
+  const tags = {}; $('#topics').querySelectorAll('input').forEach(i => tags[i.value] = i.checked ? '1' : '0');
+  await OS.User.addTags(tags);
+  $('#pushBtn').textContent = 'Uložiť výber'; pushMsg('Hotovo, upozornenia máte zapnuté. Výber môžete kedykoľvek zmeniť.');
+ } catch (e) { pushMsg('Nepodarilo sa zapnúť upozornenia, skúste to znova.'); }
+});
 // remeselníci
 const CATS = ['Elektrikár','Inštalatér','Murár','Obkladač','Maliar','Stolár','Strechy a klampiari','Záhradník','Kúrenie a klíma','Autoservis','Kaderníctvo','Kozmetika','Upratovanie','Doprava a sťahovanie','Účtovníctvo','Iné'];
 $('#rCat').innerHTML = CATS.map(c => `<option>${c}</option>`).join('');
