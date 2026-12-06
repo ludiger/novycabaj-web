@@ -150,14 +150,15 @@ async function pocasie() {
 
 // ---------- 4. Facebook stránka ----------
 const FB = 'https://graph.facebook.com/v24.0';
+const cistFb = v => String(v || '').trim().replace(/^["']|["']$/g, '').replace(/^access_token[\s:="]*/i, '').replace(/[\s",]+$/, '').trim();
 async function facebookCitaj() {
-  const { FB_PAGE_ID: id, FB_PAGE_TOKEN: token } = process.env;
+  const { FB_PAGE_ID: id0, FB_PAGE_TOKEN: token0 } = process.env; const id = cistFb(id0), token = cistFb(token0);
   if (!id || !token) return null;
   const j = JSON.parse(await getText(`${FB}/${id}/posts?fields=message,created_time,permalink_url,full_picture&limit=6&access_token=${token}`));
   return (j.data || []).filter(p => p.message).map(p => ({ text: p.message.slice(0, 300), date: p.created_time.slice(0, 10), link: p.permalink_url }));
 }
 async function facebookZverejni(oznamyList) {
-  const { FB_PAGE_ID: id, FB_PAGE_TOKEN: token, FB_POST } = process.env;
+  const { FB_PAGE_ID: id0, FB_PAGE_TOKEN: token0, FB_POST } = process.env; const id = cistFb(id0), token = cistFb(token0);
   if (!id || !token || FB_POST !== '1') return;
   const stav = await readJson('fb-stav.json', { zverejnene: [] });
   const prvyBeh = stav.zverejnene.length === 0;

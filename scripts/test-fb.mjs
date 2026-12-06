@@ -1,7 +1,10 @@
 // Test prepojenia s Facebook stránkou – spúšťa sa ručne v GitHub Actions (Test Facebooku).
 const FB = 'https://graph.facebook.com/v24.0';
-const { FB_PAGE_ID: id, FB_PAGE_TOKEN: token, REZIM = 'overit', TEXT } = process.env;
+const cist = v => String(v || '').trim().replace(/^["']|["']$/g, '').replace(/^access_token[\s:=\"]*/i, '').replace(/[\s",]+$/, '').trim();
+const id = cist(process.env.FB_PAGE_ID), token = cist(process.env.FB_PAGE_TOKEN);
+const { REZIM = 'overit', TEXT } = process.env;
 if (!id || !token) { console.error('Chýba secret FB_PAGE_ID alebo FB_PAGE_TOKEN v nastaveniach repozitára.'); process.exit(1); }
+console.log(`Kontrola: FB_PAGE_ID má ${id.length} znakov (${/^\d+$/.test(id) ? 'len číslice – OK' : 'POZOR: nie sú to len číslice'}), FB_PAGE_TOKEN má ${token.length} znakov, ${token.startsWith('EAA') ? 'začína správne (EAA…)' : 'POZOR: nezačína na EAA – asi je vložená iná hodnota'}${/\s/.test(token) ? ', POZOR: obsahuje medzeru alebo nový riadok' : ''}.`);
 const get = async (path) => { const r = await fetch(`${FB}/${path}${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(token)}`); return [r.ok, await r.json()]; };
 
 const [ok, page] = await get(`${id}?fields=name,id`);
