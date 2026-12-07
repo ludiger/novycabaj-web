@@ -1,8 +1,18 @@
-// Cloudflare Workers – statický web novycabaj.sk (bez servera, len súbory)
+// Cloudflare Workers – web novycabaj.sk: statické súbory + API pre inzeráty (src/worker.js)
 {
   "name": "novycabaj-web",
   "compatibility_date": "2026-12-01",
+  "main": "src/worker.js",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "NASTENKA", "class_name": "Nastenka" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Nastenka"] }],
+  "vars": {
+    // SHA-256 správcovského kľúča (samotný kľúč má len správca)
+    "ADMIN_KEY_HASH": "5fa2a6a8c93afd907693973261557f87e23e1da40d17b83dd8153a5413f19c01"
   }
 }

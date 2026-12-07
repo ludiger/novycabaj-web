@@ -246,6 +246,7 @@ const vysledky = [
   await krok('odpad', odpad, 'odpad.json'),
   await krok('pocasie', pocasie, 'pocasie.json'),
   await krok('facebook', facebookCitaj, 'facebook.json'),
+  await krok('inzeraty', async () => { const j = JSON.parse(await getText('https://novycabaj.sk/api/inzeraty')); if (!Array.isArray(j.inzeraty)) throw new Error('neplatná odpoveď'); return { inzeraty: j.inzeraty }; }, 'inzeraty.json'),
 ];
 const oz = vysledky[0];
 if (oz.ok) await facebookZverejni(oz.data).catch(e => log('FB:', e.message));
