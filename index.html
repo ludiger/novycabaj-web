@@ -149,7 +149,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .appka{display:none}
 @media(max-width:700px){.appka{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--deep);color:#fff;text-decoration:none}.appka .ai{flex:none;width:40px;height:40px;border-radius:10px;background:#ffffff1f;display:grid;place-content:center}.appka svg{width:24px;height:24px;fill:#9fd56a}.appka b{display:block;font:700 16px Montserrat,sans-serif}.appka small{display:block;font-size:13px;color:#d6e4da;margin-top:2px}.appka .ar{margin-left:auto;font-size:26px;line-height:1;color:#9fd56a}}
 .dinfo{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--wheat-soft);font-size:15px}
-.zmaz{margin-top:8px;min-height:34px;padding:4px 12px;font-size:14px;width:max-content;background:#fff;color:var(--roof);border:1px solid var(--roof)}
+.zmaz{margin-top:8px;min-height:34px;padding:4px 12px;font:600 14px "Source Sans 3",sans-serif;width:max-content;background:#fff;color:var(--roof);border:1px solid var(--roof);border-radius:8px;cursor:pointer}.zmaz.kod{border:0;background:none;padding:4px 0;min-height:0;color:var(--mut);text-decoration:underline;font-weight:400}
+.ok a{color:#fff;font-weight:600}
+.adfoto{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -207,9 +209,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <label>Názov<input id="aTitle" required maxlength="80" placeholder="napr. Detské oblečenie 98–110"></label>
   <label>Popis<textarea id="aText" rows="3" maxlength="500" placeholder="Stav, kde si to vyzdvihnúť, dokedy"></textarea></label>
   <label>Kontakt (telefón alebo e-mail)<input id="aContact" required maxlength="80" autocomplete="tel"></label>
+  <label>Fotka (nepovinné)<input id="aFoto" type="file" accept="image/*"></label>
+  <img id="aPrev" alt="" hidden style="max-width:160px;border-radius:10px;margin-top:-4px">
   <input id="aWeb" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
   <button class="btn" type="submit">Pridať</button>
-  <p class="note">Inzerát sa zverejní hneď a po 30 dňoch sám zmizne. Zmazať ho môžete z tohto zariadenia tlačidlom Zmazať. Kontakt uvidia všetci návštevníci webu. Predaj patrí do bazára na Facebooku, tu len zadarmo, výmenou alebo požičanie.</p>
+  <p class="note">Inzerát sa zverejní hneď a po 30 dňoch sám zmizne. Po pridaní dostanete kód, ktorým ho zmažete z ľubovoľného zariadenia. Kontakt uvidia všetci návštevníci webu. Predaj patrí do bazára na Facebooku, tu len zadarmo, výmenou alebo požičanie.</p>
   <div id="adMsg" aria-live="polite"></div>
  </form></details>
 </div></section>
@@ -512,17 +516,39 @@ const drawAds = () => {
  $('#adTypes').innerHTML = [['', 'Všetko'], ...Object.entries(AD_T)].map(([k,v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k===t}">${v} <span class="meta">${k ? A.filter(a=>a.typ===k).length : A.length}</span></button>`).join('');
  const my = moje();
  const l = A.filter(a => !t || a.typ === t);
- $('#ads').innerHTML = l.map(a => `<div class="biz${a.typ==='zbierka'?' hot':''}"><span class="tag ${a.typ==='zbierka'?'akcia':''}">${esc(AD_T[a.typ]||a.typ)}</span><b>${esc(a.nazov)}</b>${a.popis?`<span class="meta">${esc(a.popis)}</span>`:''}<span class="meta">${esc(a.kontakt||'')} · do ${fmt(a.platiDo)}</span>${my[a.id] || ADMIN ? `<button class="btn sec zmaz" type="button" data-id="${esc(a.id)}">Zmazať</button>` : ''}</div>`).join('') || `<div class="empty" style="grid-column:1/-1">${t==='zbierka' ? 'Zatiaľ tu nie je žiadna zbierka.' : 'Zatiaľ tu nič nie je. Buďte prvý a pridajte inzerát.'}</div>`;
+ $('#ads').innerHTML = l.map(a => `<div class="biz${a.typ==='zbierka'?' hot':''}"><span class="tag ${a.typ==='zbierka'?'akcia':''}">${esc(AD_T[a.typ]||a.typ)}</span><b>${esc(a.nazov)}</b>${a.foto ? `<a href="/api/foto/${esc(a.id)}" target="_blank" rel="noopener"><img class="adfoto" src="/api/foto/${esc(a.id)}" alt="Fotka k inzerátu ${esc(a.nazov)}" loading="lazy"></a>` : ''}${a.popis?`<span class="meta">${esc(a.popis)}</span>`:''}<span class="meta">${esc(a.kontakt||'')} · do ${fmt(a.platiDo)}</span><button class="zmaz${my[a.id] || ADMIN ? '' : ' kod'}" type="button" data-id="${esc(a.id)}">${my[a.id] || ADMIN ? 'Zmazať' : 'Zmazať kódom'}</button></div>`).join('') || `<div class="empty" style="grid-column:1/-1">${t==='zbierka' ? 'Zatiaľ tu nie je žiadna zbierka.' : 'Zatiaľ tu nič nie je. Buďte prvý a pridajte inzerát.'}</div>`;
 };
 const loadAds = () => fetch('/api/inzeraty', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => load('inzeraty')).then(d => { A = ((d && d.inzeraty) || []).filter(a => !a.platiDo || a.platiDo >= today); drawAds(); });
 loadAds();
 $('#adTypes').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; t = b.dataset.k; drawAds(); });
+const zmazInz = async (id, kod) => {
+ const my = moje();
+ const r = await fetch('/api/inzeraty/' + encodeURIComponent(id), { method: 'DELETE', headers: { 'x-token': kod || my[id] || '', 'x-admin-key': ADMIN } }).catch(() => null);
+ if (r && r.ok) { delete my[id]; localStorage.setItem('nc_moje', JSON.stringify(my)); await loadAds(); return true; }
+ return false;
+};
 $('#ads').addEventListener('click', async e => {
  const b = e.target.closest('.zmaz'); if (!b) return;
- if (!confirm('Naozaj zmazať tento inzerát?')) return;
- const id = b.dataset.id, my = moje();
- const r = await fetch('/api/inzeraty/' + encodeURIComponent(id), { method: 'DELETE', headers: { 'x-token': my[id] || '', 'x-admin-key': ADMIN } }).catch(() => null);
- if (r && r.ok) { delete my[id]; localStorage.setItem('nc_moje', JSON.stringify(my)); loadAds(); } else alert('Inzerát sa nepodarilo zmazať.');
+ const id = b.dataset.id; let kod = '';
+ if (b.classList.contains('kod')) { kod = (prompt('Zadajte kód na zmazanie, ktorý ste dostali pri pridaní inzerátu:') || '').trim(); if (!kod) return; }
+ else if (!confirm('Naozaj zmazať tento inzerát?')) return;
+ alert(await zmazInz(id, kod) ? 'Inzerát je zmazaný.' : 'Inzerát sa nepodarilo zmazať. Skontrolujte kód.');
+});
+{ const m = location.hash.match(/^#zmazat=([\w-]+)\.([A-Za-z0-9]+)/); if (m) { history.replaceState(null, '', location.pathname + '#susedia'); otvor('susedia'); setTimeout(async () => { if (confirm('Zmazať váš inzerát?')) alert(await zmazInz(m[1], m[2]) ? 'Inzerát je zmazaný.' : 'Inzerát sa nepodarilo zmazať. Možno už bol zmazaný.'); }, 600); } }
+// fotka: zmenšiť v mobile na max. 1200 px a JPEG ~0,72 (zvyčajne 100–250 kB)
+let FOTO = '';
+const zmensi = async file => {
+ const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+ const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+ const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+ c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+ for (const q of [0.72, 0.6, 0.5]) { const d = c.toDataURL('image/jpeg', q); if (d.length < 700000) return d; }
+ throw new Error('Fotka je príliš veľká.');
+};
+$('#aFoto').addEventListener('change', async () => {
+ FOTO = ''; $('#aPrev').hidden = true; const f = $('#aFoto').files[0]; if (!f) return;
+ try { FOTO = await zmensi(f); $('#aPrev').src = FOTO; $('#aPrev').hidden = false; $('#adMsg').innerHTML = ''; }
+ catch (er) { $('#aFoto').value = ''; $('#adMsg').innerHTML = '<p class="note" style="color:var(--roof)">Túto fotku sa nepodarilo načítať. Skúste inú.</p>'; }
 });
 $('#adForm').addEventListener('submit', async e => {
  e.preventDefault();
@@ -530,12 +556,13 @@ $('#adForm').addEventListener('submit', async e => {
  if (err) { $('#adMsg').innerHTML = `<p class="note" style="color:var(--roof)">${err}</p>`; return; }
  const btn = $('#adForm button[type=submit]'); btn.disabled = true; $('#adMsg').innerHTML = '<p class="note">Odosielam…</p>';
  try {
-  const r = await fetch('/api/inzeraty', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ typ: $('#aType').value, nazov: $('#aTitle').value, popis: $('#aText').value, kontakt: $('#aContact').value, web: $('#aWeb').value }) });
+  const r = await fetch('/api/inzeraty', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ typ: $('#aType').value, nazov: $('#aTitle').value, popis: $('#aText').value, kontakt: $('#aContact').value, web: $('#aWeb').value, foto: FOTO || undefined }) });
   const d = await r.json().catch(() => ({}));
   if (!r.ok || d.chyba) throw new Error(d.chyba || 'Inzerát sa nepodarilo pridať, skúste to znova.');
   const my = moje(); if (d.id && d.token) { my[d.id] = d.token; localStorage.setItem('nc_moje', JSON.stringify(my)); }
-  $('#adForm').reset(); t = '';
-  $('#adMsg').innerHTML = '<div class="ok">Hotovo, inzerát je zverejnený. Nájdete ho v zozname vyššie.</div>';
+  $('#adForm').reset(); FOTO = ''; $('#aPrev').hidden = true; t = '';
+  const odkaz = `https://novycabaj.sk/#zmazat=${d.id}.${d.token}`;
+  $('#adMsg').innerHTML = `<div class="ok">Hotovo, inzerát je zverejnený.<br>Kód na zmazanie: <b style="font-size:20px;letter-spacing:2px">${esc(d.token)}</b><br>Uložte si ho, napríklad snímkou obrazovky. Inzerát zmažete z ľubovoľného mobilu tlačidlom „Zmazať kódom“ alebo týmto odkazom: <a href="${esc(odkaz)}">odkaz na zmazanie</a></div>`;
   await loadAds();
  } catch (er) { $('#adMsg').innerHTML = `<p class="note" style="color:var(--roof)">${esc(er.message)}</p>`; }
  finally { btn.disabled = false; }
