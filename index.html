@@ -129,6 +129,23 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:560px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.qb{grid-template-columns:28px minmax(0,1fr);justify-items:start;align-items:center;gap:10px;padding:14px;text-align:left;font-size:15px}.qb svg{width:26px;height:26px}}
 .cookie{box-sizing:border-box}.cookie .cb .btn{min-width:0}
 .biz.top{border:2px solid var(--wheat);background:var(--wheat-soft)}.tag.odp{background:var(--wheat);color:#fff}
+
+.today .then{margin-top:4px;font-size:13px}.today .then span{white-space:nowrap;margin-right:8px}.today .then i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.acc-head{display:none}
+@media(max-width:700px){
+ .today .row{min-height:0;padding:12px 14px;grid-template-columns:44px minmax(0,1fr);gap:12px}.today .ic{width:44px;height:44px}.today .row:nth-child(2){order:-1}.today .big{font-size:26px}
+ .acc{padding-top:0;padding-bottom:0}.acc.open{padding-bottom:28px}
+ .acc-head{display:flex;align-items:center;gap:12px;width:100%;padding:16px 0;background:none;border:0;border-bottom:1px solid var(--line);color:var(--deep);text-align:left;cursor:pointer;font:inherit}
+ .acc-head .t{font:800 20px/1.2 Montserrat,sans-serif;display:block}.acc-head .s{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+ .acc-head .ch{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;background:var(--wheat-soft);display:grid;place-content:center;transition:transform .2s}
+ .acc-head .ch svg{width:16px;height:16px;fill:none;stroke:var(--deep);stroke-width:2.5}
+ .acc.open .acc-head{border-bottom:0;margin-bottom:6px}.acc.open .acc-head .ch{transform:rotate(180deg)}
+ .acc:not(.open) .wrap>:not(.acc-head){display:none!important}
+ .acc .acc-src{display:none}
+ #komunita.acc .acc-head{color:#fff}
+ details.grp{border-bottom:1px solid var(--line)}details.grp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 2px;font:600 16px Montserrat,sans-serif;color:var(--deep);cursor:pointer}details.grp>summary::-webkit-details-marker{display:none}details.grp>summary .n{margin-left:auto;font:600 13px "Source Sans 3",sans-serif;color:var(--mut);background:var(--bg);border-radius:99px;padding:2px 10px}details.grp>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--deep);border-bottom:2px solid var(--deep);transform:rotate(45deg);margin:0 6px 4px 4px;transition:transform .2s}details.grp[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}details.grp .gl{display:grid;gap:8px;padding-bottom:12px}
+}
+@media(max-width:700px){#cats{display:none}#dirList.dlist{display:block}.acc .wrap.dir{gap:10px}.acc.open .acc-head{margin-bottom:0}}
 </style>
 </head>
 <body>
@@ -146,7 +163,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <nav class="quick" aria-label="Rýchle odkazy"><a class="qb" href="#autobus"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><rect x="6.5" y="6" width="11" height="5" rx="1" fill="#fff"/><circle cx="8" cy="15" r="1.3" fill="#fff"/><circle cx="16" cy="15" r="1.3" fill="#fff"/><rect x="6" y="18" width="3" height="3" rx="1"/><rect x="15" y="18" width="3" height="3" rx="1"/></svg>Autobus</a><a class="qb" href="#odpad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 14H7.2z"/><rect x="4" y="4" width="16" height="3" rx="1"/><rect x="9" y="2" width="6" height="2" rx="1"/></svg>Odpad</a><a class="qb" href="#susedia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Darujem</a><a class="qb" href="#remeselnici"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3a5 5 0 0 0-4.6 6.9L3 16.8 7.2 21l6.9-6.9A5 5 0 0 0 21 9.5l-3 3-3.5-1-1-3.5 3-3a5 5 0 0 0-2-.5z"/></svg>Remeselníci</a></nav></div>
   <aside class="today" aria-label="Dnes v Novom Cabaji">
   <div class="row"><div class="ic" id="wIcon"></div><div><small>Počasie teraz</small><span class="big" id="wNow">–</span><small id="wTxt"></small></div></div>
-  <div class="row"><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 9h14l-1.5 18h-11z" fill="#5e9a1e"/><rect x="6" y="5" width="18" height="4" rx="1" fill="#19432b"/></svg></div><div><small>Najbližší vývoz odpadu</small><b id="nextWaste">–</b><small id="nextWasteDate"></small></div></div>
+  <div class="row"><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 9h14l-1.5 18h-11z" fill="#5e9a1e"/><rect x="6" y="5" width="18" height="4" rx="1" fill="#19432b"/></svg></div><div><small>Najbližší vývoz odpadu</small><b id="nextWaste">–</b><small id="nextWasteDate"></small><small id="wasteThen" class="then"></small></div></div>
   <div class="row"><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="7" width="22" height="19" rx="3" fill="#e07a3f"/><rect x="4" y="7" width="22" height="6" fill="#19432b"/><rect x="9" y="3" width="3" height="7" fill="#19432b"/><rect x="18" y="3" width="3" height="7" fill="#19432b"/></svg></div><div><small>Najnovší dôležitý oznam</small><b id="topNews">–</b><small id="topNewsDate"></small></div></div>
  </aside>
  </div>
@@ -345,6 +362,8 @@ Promise.all(['oznamy','odpad','pocasie','facebook','stav'].map(load)).then(([oz,
   const nd = next[0].date, same = next.filter(w => w.date === nd).map(w => w.druh);
   $('#nextWaste').textContent = same.join(' + ');
   const n = daysTo(nd); $('#nextWasteDate').textContent = `${fmtL(nd)}${n===0?' (dnes)':n===1?' (zajtra)':` (o ${n} dní)`}`;
+ const dal = [...new Set(next.map(w => w.date))].filter(d => d !== nd).slice(0, 2).map(d => `<span><i style="background:${WASTE_C(next.find(w => w.date === d).druh)}"></i>${fmt(d)} ${esc(next.filter(w => w.date === d).map(w => w.druh.split(' ')[0].toLowerCase()).join(' + '))}</span>`);
+  if (dal.length) $('#wasteThen').innerHTML = 'Potom: ' + dal.join(' ');
  } else $('#nextWaste').textContent = 'Harmonogram sa aktualizuje';
  $('#waste').innerHTML = od.slice(-12).map(w => `<div class="w${daysTo(w.date)<0?' past':''}" style="--c:${WASTE_C(w.druh)}"><div class="d">${fmt(w.date)}</div><div>${esc(w.druh)}</div><small class="meta">${DNI_L[dt(w.date).getDay()]}</small></div>`).join('') || '<p>Harmonogram zatiaľ nie je k dispozícii.</p>';
  // dôležité
@@ -420,6 +439,22 @@ $('#pushBtn').addEventListener('click', async () => {
   $('#pushBtn').textContent = 'Uložiť výber'; pushMsg('Hotovo, upozornenia máte zapnuté. Výber môžete kedykoľvek zmeniť.');
  } catch (e) { pushMsg('Nepodarilo sa zapnúť upozornenia, skúste to znova.'); }
 });
+// mobil: zbaliteľné sekcie
+const MOBIL = matchMedia('(max-width:700px)');
+const ACC = { 'h-pocasie': 'Predpoveď na 7 dní', autobus: 'Spoje do Nitry a domov', susedia: 'Darujem, vymením, požičiam, zbierky', oznamy: 'Oznamy obce Cabaj-Čápor', odpad: 'Harmonogram vývozu', akcie: 'Podujatia v obci', remeselnici: 'Firmy a služby v obci', upozornenia: 'Akcie, zbierky a odpad do mobilu', info: 'Tiesňové linky, úrad, doprava' };
+const CHEV = '<span class="ch"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></span>';
+for (const [k, sub] of Object.entries(ACC)) {
+ const sec = document.getElementById(k)?.closest('section') || document.getElementById(k); if (!sec) continue;
+ const h2 = sec.querySelector('h2'); if (!h2) continue;
+ sec.classList.add('acc'); h2.classList.add('acc-src');
+ const b = document.createElement('button'); b.type = 'button'; b.className = 'acc-head'; b.setAttribute('aria-expanded', 'false');
+ b.innerHTML = `<span><span class="t">${esc(h2.textContent)}</span><span class="s">${esc(sub)}</span></span>${CHEV}`;
+ b.addEventListener('click', () => { const o = sec.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+ sec.querySelector('.wrap').prepend(b); sec.accSub = b.querySelector('.s');
+}
+const otvor = id => { const el = id && document.getElementById(id); const sec = el && (el.classList.contains('acc') ? el : el.closest('section.acc')); if (sec && !sec.classList.contains('open')) { sec.classList.add('open'); sec.querySelector('.acc-head')?.setAttribute('aria-expanded', 'true'); } };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) otvor(a.getAttribute('href').slice(1)); });
+if (location.hash) otvor(location.hash.slice(1));
 // remeselníci
 const CATS = ['Elektrikár','Inštalatér','Murár','Obkladač','Maliar','Stolár','Strechy a klampiari','Záhradník','Kúrenie a klíma','Autoservis','Kaderníctvo','Kozmetika','Upratovanie','Doprava a sťahovanie','Účtovníctvo','Iné'];
 $('#rCat').innerHTML = CATS.map(c => `<option>${c}</option>`).join('');
@@ -433,11 +468,18 @@ load('remeselnici').then(d => {
   if (!l.length) { $('#dirList').innerHTML = `<div class="empty" style="grid-column:1/-1">${q ? `Pre „${esc(q)}“ zatiaľ nemáme záznam.` : 'Žiadne záznamy.'} Poznáte niekoho? Pridajte ho formulárom.</div>`; return; }
   let last = '';
   if (!kat && !q) { const top = l.filter(z => z.odporucane); if (top.length) { l.splice(0, l.length, ...top.map(z => ({...z, _top: 1})), ...l.filter(z => !z.odporucane)); } } else l.sort((a, b) => (b.odporucane ? 1 : 0) - (a.odporucane ? 1 : 0));
-  $('#dirList').innerHTML = l.map(z => { const grp = z._top ? 'Odporúčame' : z.kategoria; const g = !kat && grp !== last ? `<div class="dgroup">${esc(last = grp)}</div>` : ''; return g + `<div class="biz${z.odporucane ? ' top' : ''}">${z.odporucane ? '<span class="tag odp">★ Odporúčané</span>' : ''}${z.novyCabaj ? '<span class="tag novy">Nový Cabaj</span>' : ''}<b>${esc(z.nazov)}</b><span class="meta">${esc(z.cinnost)} · ${esc(z.adresa)}</span>${z.telefon ? `<a class="tel" href="tel:${esc(z.telefon.replace(/\s/g,''))}">${esc(z.telefon)}</a>` : ''}<span class="meta">${z.hodnotenie ? `★ ${esc(z.hodnotenie)} · ` : ''}${z.instagram ? `<a href="${esc(z.instagram)}" rel="noopener">Instagram</a> · ` : ''}${z.web ? `<a href="${esc(z.web)}" rel="noopener">Web</a> · ` : ''}<a href="${esc(z.odkaz)}">Google Mapy</a>${z.zdroj && z.zdroj !== 'Google Mapy' ? ` · ${esc(z.zdroj)}` : ''}</span></div>`; }).join('');
+  const karta = z => `<div class="biz${z.odporucane ? ' top' : ''}">${z.odporucane ? '<span class="tag odp">★ Odporúčané</span>' : ''}${z.novyCabaj ? '<span class="tag novy">Nový Cabaj</span>' : ''}<b>${esc(z.nazov)}</b><span class="meta">${esc(z.cinnost)} · ${esc(z.adresa)}</span>${z.telefon ? `<a class="tel" href="tel:${esc(z.telefon.replace(/\s/g,''))}">${esc(z.telefon)}</a>` : ''}<span class="meta">${z.hodnotenie ? `★ ${esc(z.hodnotenie)} · ` : ''}${z.instagram ? `<a href="${esc(z.instagram)}" rel="noopener">Instagram</a> · ` : ''}${z.web ? `<a href="${esc(z.web)}" rel="noopener">Web</a> · ` : ''}<a href="${esc(z.odkaz)}">Google Mapy</a>${z.zdroj && z.zdroj !== 'Google Mapy' ? ` · ${esc(z.zdroj)}` : ''}</span></div>`;
+  if (MOBIL.matches && !kat && !q) {
+   const sk = []; for (const z of l) { const g = z._top ? 'Odporúčame' : z.kategoria; let o = sk.find(x => x.g === g); if (!o) sk.push(o = { g, z: [] }); o.z.push(z); }
+   $('#dirList').innerHTML = sk.map(o => `<details class="grp"${o.g === 'Odporúčame' ? ' open' : ''}><summary>${esc(o.g)}<span class="n">${o.z.length}</span></summary><div class="gl">${o.z.map(karta).join('')}</div></details>`).join('');
+   return;
+  }
+  $('#dirList').innerHTML = l.map(z => { const grp = z._top ? 'Odporúčame' : z.kategoria; const g = !kat && grp !== last ? `<div class="dgroup">${esc(last = grp)}</div>` : ''; return g + karta(z); }).join('');
  };
  $('#cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; kat = b.dataset.k; $('#cats').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
  $('#q').addEventListener('input', draw);
  draw();
+ const sec = $('#remeselnici'); if (sec.accSub) sec.accSub.textContent = `${Z.length} firiem a služieb podľa kategórií`;
 });
 // susedia susedom
 const AD_T = {darujem:'Darujem zadarmo', vymenim:'Vymením', hladam:'Hľadám', pozicam:'Požičiam (náradie a iné)', pomoc:'Susedská pomoc', strata:'Stratené a nájdené', zbierka:'Zbierka pre rodiny a deti'};
