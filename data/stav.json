@@ -1,9 +1,10 @@
 {
- "aktualizovane": "2026-12-07T04:09:36.182Z",
+ "aktualizovane": "2026-12-07T16:49:54.409Z",
  "zdroje": {
   "oznamy": "chyba: RSS 1: nedostupné a kópia zo zberača chýba",
   "odpad": "chyba: RSS 17: nedostupné a kópia zo zberača chýba",
   "pocasie": "ok",
-  "facebook": "chyba: https://graph.facebook.com/v24.0/61593278336348/posts?fields=message,created_time,permalink_url,full_picture&limit=6&access_token=EAAac8xIbsDMBTPPiZAMaYWZB9xBvO3kzib63lgbfME6Ek1JmZClWb94mBedxqIR13wZC4QPjjxsPmfPvig12Cq52bvpZBurz8SfaJdHDyqDLU2Oo4ErZAe61SnzW2X4MZAyjds3U7jltYZCiIDjIZC61Gi1ra54bbM8IPPrD2SwZARhHZAOWR5S6jz8cB6x5UIgdA3eakcFYw9u7rrL4MmR → HTTP 400"
+  "facebook": "chyba: https://graph.facebook.com/v24.0/61593278336348/posts?fields=message,created_time,permalink_url,full_picture&limit=6&access_token=EAAac8xIbsDMBTPPiZAMaYWZB9xBvO3kzib63lgbfME6Ek1JmZClWb94mBedxqIR13wZC4QPjjxsPmfPvig12Cq52bvpZBurz8SfaJdHDyqDLU2Oo4ErZAe61SnzW2X4MZAyjds3U7jltYZCiIDjIZC61Gi1ra54bbM8IPPrD2SwZARhHZAOWR5S6jz8cB6x5UIgdA3eakcFYw9u7rrL4MmR → HTTP 400",
+  "inzeraty": "ok"
  }
 }
