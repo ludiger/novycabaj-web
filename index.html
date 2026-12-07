@@ -148,6 +148,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:700px){#cats{display:none}#dirList.dlist{display:block}.acc .wrap.dir{gap:10px}.acc.open .acc-head{margin-bottom:0}}
 .appka{display:none}
 @media(max-width:700px){.appka{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--deep);color:#fff;text-decoration:none}.appka .ai{flex:none;width:40px;height:40px;border-radius:10px;background:#ffffff1f;display:grid;place-content:center}.appka svg{width:24px;height:24px;fill:#9fd56a}.appka b{display:block;font:700 16px Montserrat,sans-serif}.appka small{display:block;font-size:13px;color:#d6e4da;margin-top:2px}.appka .ar{margin-left:auto;font-size:26px;line-height:1;color:#9fd56a}}
+.dinfo{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--wheat-soft);font-size:15px}
 </style>
 </head>
 <body>
@@ -233,7 +234,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <h2>Remeselníci a služby</h2><p class="lead">Firmy a služby v obci Cabaj-Čápor z verejných záznamov v Google Mapách. Chýba niekto? Pridajte ho formulárom.</p>
   <label for="q" style="margin-bottom:12px;max-width:420px">Hľadať<input id="q" type="search" placeholder="napr. elektrikár, kaderníctvo, Nitra"></label>
   <div class="chips sm" id="cats"></div>
-  <div id="dirList" class="dlist"></div>
+  <div id="dirInfo" class="dinfo" hidden></div><div id="dirList" class="dlist"></div>
  </div>
  <details class="addbox"><summary class="btn alt">+ Pridať remeselníka alebo službu</summary><form id="reg" novalidate>
   <h3>Pridať remeselníka alebo službu</h3>
@@ -462,26 +463,40 @@ if (location.hash) otvor(location.hash.slice(1));
 const CATS = ['Elektrikár','Inštalatér','Murár','Obkladač','Maliar','Stolár','Strechy a klampiari','Záhradník','Kúrenie a klíma','Autoservis','Kaderníctvo','Kozmetika','Upratovanie','Doprava a sťahovanie','Účtovníctvo','Iné'];
 $('#rCat').innerHTML = CATS.map(c => `<option>${c}</option>`).join('');
 load('remeselnici').then(d => {
- const Z = (d && d.zaznamy) || []; let kat = '';
+ const Z = (d && d.zaznamy) || []; let kat = '', filtr = null;
+ const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w).slice(0, 1).join('-');
+ const RE = { elektrikari: ['Elektrikári', /elektr/i], stolari: ['Stolári a nábytok na mieru', /nábyt|stolár/i], maliari: ['Maliari a natierači', /maliar|natier/i], strechy: ['Strechy a krytiny', /strech|krytin/i], stavebne: ['Stavebné firmy a materiál', /staveb/i], autoservis: ['Autoservis a pneumatiky', /áut|pneu/i], zaluzie: ['Žalúzie a tienenie', /žalúz|tien/i], kozmetika: ['Kozmetika, kaderníctvo, masáže', /salón krásy|make-up|masáž/i], lekari: ['Lekári a lekáreň', /lekár|zub/i], potraviny: ['Potraviny a obchody', /potrav|supermarket/i], restauracie: ['Reštaurácie a kaviarne', /reštaur|kaviar|vinár|zmrzl/i], uctovnictvo: ['Účtovníctvo', /účtov/i] };
+ const LINKY = {};
+ for (const k of new Set(Z.map(z => z.kategoria))) LINKY[slug(k)] = { nazov: k, kat: k };
+ for (const [k, [nazov, re]] of Object.entries(RE)) LINKY[k] = { nazov, f: z => re.test(`${z.cinnost} ${z.nazov}`) };
+ window.NC_LINKY = LINKY;
+ const zHashu = (skrol) => { const h = decodeURIComponent(location.hash.slice(1)); const L = LINKY[h]; if (!L) return false;
+  filtr = L.f ? L : null; kat = L.kat || ''; $('#q').value = '';
+  $('#cats').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === kat && !filtr));
+  otvor('remeselnici'); draw(); if (skrol) setTimeout(() => $('#remeselnici').scrollIntoView(), 50); return true; };
  const kats = [...new Set(Z.map(z => z.kategoria))];
  $('#cats').innerHTML = ['', ...kats].map(k => `<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="${k===kat}">${k ? esc(k) : 'Všetko'} <span class="meta">${k ? Z.filter(z=>z.kategoria===k).length : Z.length}</span></button>`).join('');
  const draw = () => {
   const q = $('#q').value.trim().toLowerCase();
-  const l = Z.filter(z => (!kat || z.kategoria === kat) && (!q || `${z.nazov} ${z.cinnost} ${z.kategoria} ${z.adresa}`.toLowerCase().includes(q)));
+  const info = filtr || (kat && LINKY[slug(kat)]);
+  $('#dirInfo').hidden = !info; if (info) $('#dirInfo').innerHTML = `Zobrazujem: <b>${esc(info.nazov)}</b> · <a href="#remeselnici" id="dirAll">zobraziť všetkých</a>`;
+  const l = Z.filter(z => (filtr ? filtr.f(z) : (!kat || z.kategoria === kat)) && (!q || `${z.nazov} ${z.cinnost} ${z.kategoria} ${z.adresa}`.toLowerCase().includes(q)));
   if (!l.length) { $('#dirList').innerHTML = `<div class="empty" style="grid-column:1/-1">${q ? `Pre „${esc(q)}“ zatiaľ nemáme záznam.` : 'Žiadne záznamy.'} Poznáte niekoho? Pridajte ho formulárom.</div>`; return; }
   let last = '';
-  if (!kat && !q) { const top = l.filter(z => z.odporucane); if (top.length) { l.splice(0, l.length, ...top.map(z => ({...z, _top: 1})), ...l.filter(z => !z.odporucane)); } } else l.sort((a, b) => (b.odporucane ? 1 : 0) - (a.odporucane ? 1 : 0));
+  if (!kat && !q && !filtr) { const top = l.filter(z => z.odporucane); if (top.length) { l.splice(0, l.length, ...top.map(z => ({...z, _top: 1})), ...l.filter(z => !z.odporucane)); } } else l.sort((a, b) => (b.odporucane ? 1 : 0) - (a.odporucane ? 1 : 0));
   const karta = z => `<div class="biz${z.odporucane ? ' top' : ''}">${z.odporucane ? '<span class="tag odp">★ Odporúčané</span>' : ''}${z.novyCabaj ? '<span class="tag novy">Nový Cabaj</span>' : ''}<b>${esc(z.nazov)}</b><span class="meta">${esc(z.cinnost)} · ${esc(z.adresa)}</span>${z.telefon ? `<a class="tel" href="tel:${esc(z.telefon.replace(/\s/g,''))}">${esc(z.telefon)}</a>` : ''}<span class="meta">${z.hodnotenie ? `★ ${esc(z.hodnotenie)} · ` : ''}${z.instagram ? `<a href="${esc(z.instagram)}" rel="noopener">Instagram</a> · ` : ''}${z.web ? `<a href="${esc(z.web)}" rel="noopener">Web</a> · ` : ''}<a href="${esc(z.odkaz)}">Google Mapy</a>${z.zdroj && z.zdroj !== 'Google Mapy' ? ` · ${esc(z.zdroj)}` : ''}</span></div>`;
-  if (MOBIL.matches && !kat && !q) {
+  if (MOBIL.matches && !kat && !q && !filtr) {
    const sk = []; for (const z of l) { const g = z._top ? 'Odporúčame' : z.kategoria; let o = sk.find(x => x.g === g); if (!o) sk.push(o = { g, z: [] }); o.z.push(z); }
    $('#dirList').innerHTML = sk.map(o => `<details class="grp"${o.g === 'Odporúčame' ? ' open' : ''}><summary>${esc(o.g)}<span class="n">${o.z.length}</span></summary><div class="gl">${o.z.map(karta).join('')}</div></details>`).join('');
    return;
   }
   $('#dirList').innerHTML = l.map(z => { const grp = z._top ? 'Odporúčame' : z.kategoria; const g = !kat && grp !== last ? `<div class="dgroup">${esc(last = grp)}</div>` : ''; return g + karta(z); }).join('');
  };
- $('#cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; kat = b.dataset.k; $('#cats').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
+ $('#cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; kat = b.dataset.k; filtr = null; history.replaceState(null, '', kat ? '#' + slug(kat) : '#remeselnici'); $('#cats').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
  $('#q').addEventListener('input', draw);
- draw();
+ $('#dirInfo').addEventListener('click', e => { if (!e.target.closest('#dirAll')) return; e.preventDefault(); filtr = null; kat = ''; history.replaceState(null, '', '#remeselnici'); $('#cats').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === '')); draw(); });
+ addEventListener('hashchange', () => zHashu(true));
+ if (!zHashu(true)) draw();
  const sec = $('#remeselnici'); if (sec.accSub) sec.accSub.textContent = `${Z.length} firiem a služieb podľa kategórií`;
 });
 // susedia susedom
