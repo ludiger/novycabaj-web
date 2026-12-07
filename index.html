@@ -146,6 +146,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  details.grp{border-bottom:1px solid var(--line)}details.grp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 2px;font:600 16px Montserrat,sans-serif;color:var(--deep);cursor:pointer}details.grp>summary::-webkit-details-marker{display:none}details.grp>summary .n{margin-left:auto;font:600 13px "Source Sans 3",sans-serif;color:var(--mut);background:var(--bg);border-radius:99px;padding:2px 10px}details.grp>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--deep);border-bottom:2px solid var(--deep);transform:rotate(45deg);margin:0 6px 4px 4px;transition:transform .2s}details.grp[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}details.grp .gl{display:grid;gap:8px;padding-bottom:12px}
 }
 @media(max-width:700px){#cats{display:none}#dirList.dlist{display:block}.acc .wrap.dir{gap:10px}.acc.open .acc-head{margin-bottom:0}}
+.appka{display:none}
+@media(max-width:700px){.appka{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--deep);color:#fff;text-decoration:none}.appka .ai{flex:none;width:40px;height:40px;border-radius:10px;background:#ffffff1f;display:grid;place-content:center}.appka svg{width:24px;height:24px;fill:#9fd56a}.appka b{display:block;font:700 16px Montserrat,sans-serif}.appka small{display:block;font-size:13px;color:#d6e4da;margin-top:2px}.appka .ar{margin-left:auto;font-size:26px;line-height:1;color:#9fd56a}}
 </style>
 </head>
 <body>
@@ -166,6 +168,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="row"><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 9h14l-1.5 18h-11z" fill="#5e9a1e"/><rect x="6" y="5" width="18" height="4" rx="1" fill="#19432b"/></svg></div><div><small>Najbližší vývoz odpadu</small><b id="nextWaste">–</b><small id="nextWasteDate"></small><small id="wasteThen" class="then"></small></div></div>
   <div class="row"><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="7" width="22" height="19" rx="3" fill="#e07a3f"/><rect x="4" y="7" width="22" height="6" fill="#19432b"/><rect x="9" y="3" width="3" height="7" fill="#19432b"/><rect x="18" y="3" width="3" height="7" fill="#19432b"/></svg></div><div><small>Najnovší dôležitý oznam</small><b id="topNews">–</b><small id="topNewsDate"></small></div></div>
  </aside>
+ <a class="appka" id="appka" href="#plocha"><span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><rect x="8.5" y="5" width="7" height="11" rx="1" fill="#fff"/><circle cx="12" cy="19" r="1.1" fill="#fff"/></svg></span><span><b>Nový Cabaj ako appka</b><small>Ikona na plochu a upozornenia – návod</small></span><span class="ar">›</span></a>
  </div>
 </section>
 
@@ -419,7 +422,7 @@ const isIos = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform 
 const isAnd = /Android/i.test(navigator.userAgent);
 const naPloche = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 if (isIos) $('#krokIos').classList.add('moj'); if (isAnd) $('#krokAnd').classList.add('moj');
-if (naPloche) $('#plocha').style.display = 'none';
+if (naPloche) { $('#plocha').style.display = 'none'; $('#appka').style.display = 'none'; }
 if (isIos && !naPloche) pushMsg('Na iPhone si web najprv pridajte na plochu (návod nižšie) a upozornenia zapnite až z ikony na ploche.');
 let instal = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal = e; $('#installBtn').style.display = 'inline-flex'; });
@@ -441,7 +444,7 @@ $('#pushBtn').addEventListener('click', async () => {
 });
 // mobil: zbaliteľné sekcie
 const MOBIL = matchMedia('(max-width:700px)');
-const ACC = { 'h-pocasie': 'Predpoveď na 7 dní', autobus: 'Spoje do Nitry a domov', susedia: 'Darujem, vymením, požičiam, zbierky', oznamy: 'Oznamy obce Cabaj-Čápor', odpad: 'Harmonogram vývozu', akcie: 'Podujatia v obci', remeselnici: 'Firmy a služby v obci', upozornenia: 'Akcie, zbierky a odpad do mobilu', info: 'Tiesňové linky, úrad, doprava' };
+const ACC = { 'h-pocasie': 'Predpoveď na 7 dní', autobus: 'Spoje do Nitry a domov', susedia: 'Darujem, vymením, požičiam, zbierky', oznamy: 'Oznamy obce Cabaj-Čápor', odpad: 'Harmonogram vývozu', akcie: 'Podujatia v obci', remeselnici: 'Firmy a služby v obci', upozornenia: 'Upozornenia + návod na ikonu na plochu', info: 'Tiesňové linky, úrad, doprava' };
 const CHEV = '<span class="ch"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></span>';
 for (const [k, sub] of Object.entries(ACC)) {
  const sec = document.getElementById(k)?.closest('section') || document.getElementById(k); if (!sec) continue;
