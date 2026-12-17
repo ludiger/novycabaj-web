@@ -13,7 +13,9 @@ ktoré každú hodinu obnovuje skript `scripts/fetch-data.mjs` cez GitHub Action
 | Počasie na 7 dní | Open-Meteo | `data/pocasie.json` |
 | Príspevky FB stránky | Facebook Graph API (po nastavení tokenu) | `data/facebook.json` |
 
-| AI zhrnutia oznamov a týždenný prehľad (piatok od 17:00) | Claude Opus 5.5 z dát vyššie | `data/ai.json` |
+| Výstrahy SHMÚ pre okres Nitra (+ push „pocasie“) | Meteoalarm (SHMÚ) | `data/vystrahy.json` |
+| Meniny | statický kalendár (sk-meniny, MIT) | `data/meniny.json` |
+| AI obsah: zhrnutia oznamov, pozvánky na akcie, vysvetlenie výstrah, remeselník týždňa (po 8:00), týždenný prehľad (pi 17:00), mesačný súhrn (1. deň 9:00) | Claude Opus 5.5 z dát vyššie | `data/ai.json` |
 
 Dôležité oznamy (akcia, upozornenie, doprava) sa po nastavení `FB_POST=1` automaticky
 zverejnia aj na Facebook stránke. Pri prvom behu sa staré oznamy len zapamätajú, aby sa stránka nezaplavila.

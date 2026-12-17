@@ -94,6 +94,10 @@ header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
 button.btn,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:10px;border:0;background:var(--deep);color:#fff;font:600 16px "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
 .btn.alt{background:var(--wheat);color:#fff}
 [hidden]{display:none!important}
+/* výstrahy SHMÚ */
+.vys{background:#fff4e5;border-left:8px solid #e07a3f;border-radius:12px;padding:14px 18px;margin:0 0 10px}.vys.s2{border-color:#d9480f}.vys.s3{border-color:#c92a2a;background:#fff0f0}.vys b{font-size:17px}.vys p{margin:4px 0 0}
+.meniny{margin:6px 0 0;color:var(--mut);font-size:16px}
+.rtyz{background:var(--bg);border-radius:14px;padding:18px 20px;margin:0 0 18px;box-shadow:inset 0 0 0 2px var(--wheat)}.rtyz h3{margin:4px 0 8px}.rtyz p{margin:0 0 8px}
 /* AI prehľad */
 .prehlad{background:var(--card);border-radius:14px;padding:22px 24px;max-width:760px}.prehlad h3{margin:0 0 10px}.prehlad p{margin:0 0 10px}
 .ailbl{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:#19432b;color:#fff;vertical-align:middle}
@@ -169,7 +173,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  <picture id="banner"><source media="(max-width:700px)" srcset="assets/banner-900.jpg"><img class="banner" src="assets/banner.jpg" alt="Letecký pohľad na Nový Cabaj s logom novycabaj.sk" width="1600" height="667"></picture>
  <script>/* zimný banner 1. 12. – 7. 1., test: ?zima=1 / ?zima=0 */(function(){var d=new Date(),m=d.getMonth()+1,dd=d.getDate(),q=location.search.match(/zima=([01])/),on=q?q[1]==='1':(m===12||(m===1&&dd<=7));if(!on)return;var p=document.getElementById('banner');p.querySelector('source').srcset='assets/banner-zima-900.jpg';var i=p.querySelector('img');i.src='assets/banner-zima.jpg';i.alt='Zasnežený Nový Cabaj s logom novycabaj.sk – Príjemné sviatky a šťastný nový rok 2027';})();</script>
  <div class="wrap">
-  <div class="welcome"><div><h2 class="wt">Vitajte v Novom Cabaji</h2><p class="sub">Autobusy, odpad, oznamy obce, remeselníci a susedská pomoc na jednom mieste. Aktualizuje sa samo každú hodinu.</p></div>
+  <div class="welcome"><div><h2 class="wt">Vitajte v Novom Cabaji</h2><p class="sub">Autobusy, odpad, oznamy obce, remeselníci a susedská pomoc na jednom mieste. Aktualizuje sa samo každú hodinu.</p><p class="meniny" id="meniny" hidden></p></div>
   <nav class="quick" aria-label="Rýchle odkazy"><a class="qb" href="#autobus"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><rect x="6.5" y="6" width="11" height="5" rx="1" fill="#fff"/><circle cx="8" cy="15" r="1.3" fill="#fff"/><circle cx="16" cy="15" r="1.3" fill="#fff"/><rect x="6" y="18" width="3" height="3" rx="1"/><rect x="15" y="18" width="3" height="3" rx="1"/></svg>Autobus</a><a class="qb" href="#odpad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 14H7.2z"/><rect x="4" y="4" width="16" height="3" rx="1"/><rect x="9" y="2" width="6" height="2" rx="1"/></svg>Odpad</a><a class="qb" href="#susedia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Darujem</a><a class="qb" href="#remeselnici"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3a5 5 0 0 0-4.6 6.9L3 16.8 7.2 21l6.9-6.9A5 5 0 0 0 21 9.5l-3 3-3.5-1-1-3.5 3-3a5 5 0 0 0-2-.5z"/></svg>Remeselníci</a></nav></div>
   <aside class="today" aria-label="Dnes v Novom Cabaji">
   <div class="row"><div class="ic" id="wIcon"></div><div><small>Počasie teraz</small><span class="big" id="wNow">–</span><small id="wTxt"></small></div></div>
@@ -179,6 +183,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  <a class="appka" id="appka" href="#plocha"><span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><rect x="8.5" y="5" width="7" height="11" rx="1" fill="#fff"/><circle cx="12" cy="19" r="1.1" fill="#fff"/></svg></span><span><b>Nový Cabaj ako appka</b><small>Ikona na plochu a upozornenia – návod</small></span><span class="ar">›</span></a>
  </div>
 </section>
+
+<section class="band" id="vystrahy" hidden aria-labelledby="h-vys"><div class="wrap">
+ <h2 id="h-vys" style="font-size:24px;margin-bottom:14px">Výstrahy SHMÚ pre okres Nitra</h2>
+ <div id="vysList"></div>
+ <p class="note" style="margin:6px 0 0">Zdroj: SHMÚ cez Meteoalarm. Vysvetlenie a radu pripravila <span class="ailbl">AI</span>.</p>
+</div></section>
 
 <section class="band" aria-labelledby="h-pocasie"><div class="wrap">
  <h2 id="h-pocasie" style="font-size:24px;margin-bottom:14px">Počasie na 7 dní</h2>
@@ -234,6 +244,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  <div class="more"><button class="btn alt" id="moreBtn" type="button">Zobraziť ďalšie</button></div>
 </div></section>
 
+<section class="band" id="mesacne" hidden><div class="wrap">
+ <h2>Mesačný súhrn z obce</h2><p class="lead" id="mesMeta"></p>
+ <article class="prehlad" id="mesText"></article>
+</div></section>
+
 <section class="band alt-band" id="odpad"><div class="wrap">
  <h2>Vývoz odpadu</h2><p class="lead">Harmonogram pre časť Cabaj, kam patrí aj Nový Cabaj. Smetnú nádobu vyložte večer pred dňom vývozu.</p>
  <div class="waste" id="waste"></div>
@@ -247,6 +262,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <section class="band alt-band" id="remeselnici"><div class="wrap dir">
  <div>
   <h2>Remeselníci a služby</h2><p class="lead">Firmy a služby v obci Cabaj-Čápor z verejných záznamov v Google Mapách. Chýba niekto? Pridajte ho formulárom.</p>
+  <article class="rtyz" id="rtyz" hidden></article>
   <label for="q" style="margin-bottom:12px;max-width:420px">Hľadať<input id="q" type="search" placeholder="napr. elektrikár, kaderníctvo, Nitra"></label>
   <div class="chips sm" id="cats"></div>
   <div id="dirInfo" class="dinfo" hidden></div><div id="dirList" class="dlist"></div>
@@ -276,6 +292,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <label><input type="checkbox" value="zbierky" checked> Zbierky pre rodiny a deti</label>
     <label><input type="checkbox" value="darujem"> Niekto niečo daruje</label>
     <label><input type="checkbox" value="oznamy" checked> Dôležité oznamy a doprava</label>
+    <label><input type="checkbox" value="pocasie" checked> Výstrahy pred počasím (SHMÚ)</label>
     <label><input type="checkbox" value="odpad"> Pripomienka vývozu odpadu (večer predtým)</label>
    </div>
    <button class="btn" type="button" id="pushBtn" style="margin-top:12px">Zapnúť upozornenia</button>
@@ -367,7 +384,7 @@ const svgI = (k, s=30) => `<svg width="${s}" height="${s}" viewBox="0 0 30 30" a
 const WASTE_C = d => /bio/i.test(d)?'#7a4a2b':/plast/i.test(d)?'#f0c35a':/papier/i.test(d)?'#2b6cb0':/sklo/i.test(d)?'#2f7d4f':'#55605a';
 const load = n => fetch(`data/${n}.json`, {cache:'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
 
-Promise.all(['oznamy','odpad','pocasie','facebook','stav','ai'].map(load)).then(([oz, od, po, fb, st, ai]) => {
+Promise.all(['oznamy','odpad','pocasie','facebook','stav','ai','vystrahy','meniny'].map(load)).then(([oz, od, po, fb, st, ai, vys, men]) => {
  oz = oz || []; od = od || [];
  // AI: zrozumiteľné zhrnutia oznamov a týždenný prehľad
  const zh = (ai && ai.zhrnutia) || {};
@@ -378,6 +395,22 @@ Promise.all(['oznamy','odpad','pocasie','facebook','stav','ai'].map(load)).then(
   $('#prehladText').innerHTML = `<h3>${esc(pr.nadpis)}</h3>` + pr.odseky.map(t => `<p>${esc(t)}</p>`).join('');
   $('#prehlad').hidden = false; $('#navPrehlad').hidden = false;
  }
+ const AIL = '<span class="ailbl" title="Text pripravila AI">AI</span> ';
+ const clanok = c => `<h3>${esc(c.nadpis)}</h3>` + c.odseky.map(t => `<p>${esc(t)}</p>`).join('');
+ // mesačný súhrn
+ const ms = ai && ai.mesacne && ai.mesacne[0];
+ if (ms && daysTo(ms.datum) > -35) { $('#mesMeta').innerHTML = `${fmtL(ms.datum)} · ${AIL}Zhrnutie oznamov obce za uplynulý mesiac. Presné znenie nájdete v oznamoch na webe obce.`; $('#mesText').innerHTML = clanok(ms); $('#mesacne').hidden = false; }
+ // remeselník týždňa
+ const rt = ai && ai.remeselnik;
+ if (rt && daysTo(rt.datum) > -8) { $('#rtyz').innerHTML = `<span class="tag akcia">Remeselník týždňa</span> ${AIL}` + clanok(rt) + (rt.telefon ? `<a class="btn" href="tel:${esc(rt.telefon.replace(/\s/g,''))}">Zavolať ${esc(rt.telefon)}</a>` : rt.odkaz ? `<a class="btn" href="${esc(rt.odkaz)}" rel="noopener">Na Google Mapách</a>` : ''); $('#rtyz').hidden = false; }
+ // výstrahy SHMÚ
+ const vt = (ai && ai.vystrahy) || {}, vnow = (vys || []).filter(v => new Date(v.do) > new Date());
+ const hod = iso => new Date(iso).toLocaleString('sk-SK', {weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'});
+ if (vnow.length) { $('#vysList').innerHTML = vnow.map(v => `<div class="vys s${v.zavaznost==='Extreme'?3:v.zavaznost==='Severe'?2:1}"><b>${esc(v.typ[0].toUpperCase()+v.typ.slice(1))}, ${esc(v.stupen)}</b><br><span class="meta">${hod(v.od)} – ${hod(v.do)}</span>${vt[v.id]?`<p>${esc(vt[v.id])}</p>`:''}</div>`).join(''); $('#vystrahy').hidden = false; }
+ // meniny
+ const mn = men && men.dni && men.dni[today.slice(5)];
+ if (mn && mn.length) { $('#meniny').textContent = `Dnes má meniny ${mn.join(' a ').replace(/ a (?=.* a )/g, ', ')}. Blahoželáme!`; $('#meniny').hidden = false; }
+ const pz = (ai && ai.pozvanky) || {};
  // počasie
  if (po) {
   const [t, k] = WMO(po.teraz.kod);
@@ -409,7 +442,7 @@ Promise.all(['oznamy','odpad','pocasie','facebook','stav','ai'].map(load)).then(
  drawChips(); drawNews();
  // akcie
  const ev = oz.filter(o => o.kategoria === 'akcia').map(o => ({...o, kedy: o.datumAkcie || o.date})).sort((a,b) => b.kedy.localeCompare(a.kedy));
- $('#events').innerHTML = ev.map(o => { const n = daysTo(o.kedy), past = n < 0; return `<li style="${past?'opacity:.6':''}"><span class="meta"><b style="font:800 22px Montserrat,sans-serif;color:var(--ink)">${fmt(o.kedy)}</b><br>${past?'prebehlo':n===0?'dnes':`o ${n} dní`}</span><div><a href="${esc(o.link)}">${esc(o.title)}</a>${o.text?`<p>${esc(o.text)}</p>`:''}</div></li>`; }).join('') || '<li><span></span><div>Momentálne žiadne ohlásené akcie.</div></li>';
+ $('#events').innerHTML = ev.map(o => { const n = daysTo(o.kedy), past = n < 0; return `<li style="${past?'opacity:.6':''}"><span class="meta"><b style="font:800 22px Montserrat,sans-serif;color:var(--ink)">${fmt(o.kedy)}</b><br>${past?'prebehlo':n===0?'dnes':`o ${n} dní`}</span><div><a href="${esc(o.link)}">${esc(o.title)}</a>${pz[o.id]&&!past?`<p>${AIL}${esc(pz[o.id])}</p>`:o.text?`<p>${esc(o.text)}</p>`:''}</div></li>`; }).join('') || '<li><span></span><div>Momentálne žiadne ohlásené akcie.</div></li>';
  // facebook
  if (Array.isArray(fb) && fb.length) $('#fbPosts').innerHTML = fb.slice(0,3).map(p => `<article class="card"><span class="meta">${fmt(p.date)}</span><p style="margin:0">${esc(p.text)}</p><a href="${esc(p.link)}">Na Facebooku</a></article>`).join('');
  // stav
