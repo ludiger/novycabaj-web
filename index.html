@@ -93,6 +93,10 @@ header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
 .more{margin-top:14px}
 button.btn,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:10px;border:0;background:var(--deep);color:#fff;font:600 16px "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
 .btn.alt{background:var(--wheat);color:#fff}
+[hidden]{display:none!important}
+/* AI prehľad */
+.prehlad{background:var(--card);border-radius:14px;padding:22px 24px;max-width:760px}.prehlad h3{margin:0 0 10px}.prehlad p{margin:0 0 10px}
+.ailbl{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:#19432b;color:#fff;vertical-align:middle}
 /* odpad */
 .alt-band{background:var(--card)}
 .waste{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -157,7 +161,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <body>
 <header><div class="nav">
  <a class="logo" href="#"><img src="assets/logo.jpg" alt="" width="40" height="40" style="border-radius:50%;background:#fff">Nový Cabaj</a>
- <nav class="scroll" aria-label="Sekcie"><a href="#autobus">Autobus</a><a href="#susedia">Darujem</a><a href="#oznamy">Oznamy</a><a href="#odpad">Odpad</a><a href="#akcie">Akcie</a><a href="#remeselnici">Remeselníci</a><a href="#upozornenia">Upozornenia</a><a href="#komunita">Komunita</a><a href="#info">Info</a></nav>
+ <nav class="scroll" aria-label="Sekcie"><a href="#prehlad" id="navPrehlad" hidden>Prehľad</a><a href="#autobus">Autobus</a><a href="#susedia">Darujem</a><a href="#oznamy">Oznamy</a><a href="#odpad">Odpad</a><a href="#akcie">Akcie</a><a href="#remeselnici">Remeselníci</a><a href="#upozornenia">Upozornenia</a><a href="#komunita">Komunita</a><a href="#info">Info</a></nav>
 </div></header>
 
 <section class="hero">
@@ -189,6 +193,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <article class="card"><h3>Odchody zo zastávky</h3><p class="meta" style="white-space:normal;margin:0">Všetky odchody (Nitra, Šaľa, Veľká Dolina, Sereď).</p><div class="stops"><a class="btn alt" href="https://cp.sk/vlakbus/odchody/vysledky/?f=Cabaj-%C4%8C%C3%A1por%2C%2CNov%C3%BD%20Cabaj">Nový Cabaj</a><a class="btn alt" href="https://cp.sk/vlakbus/odchody/vysledky/?f=Cabaj-%C4%8C%C3%A1por%2C%2CMu%C5%A1k%C3%A1tov%C3%A1">Muškátová</a><a class="btn alt" href="https://cp.sk/vlakbus/odchody/vysledky/?f=Cabaj-%C4%8C%C3%A1por%2C%2COrgov%C3%A1nov%C3%A1">Orgovánová</a></div></article>
  </div>
  <div id="busNews" style="margin-top:14px"></div>
+</div></section>
+
+<section class="band" id="prehlad" hidden><div class="wrap">
+ <h2>Týždenný prehľad</h2><p class="lead" id="prehladMeta"></p>
+ <article class="prehlad" id="prehladText"></article>
 </div></section>
 
 <section class="band" id="dolezite"><div class="wrap">
@@ -358,8 +367,17 @@ const svgI = (k, s=30) => `<svg width="${s}" height="${s}" viewBox="0 0 30 30" a
 const WASTE_C = d => /bio/i.test(d)?'#7a4a2b':/plast/i.test(d)?'#f0c35a':/papier/i.test(d)?'#2b6cb0':/sklo/i.test(d)?'#2f7d4f':'#55605a';
 const load = n => fetch(`data/${n}.json`, {cache:'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
 
-Promise.all(['oznamy','odpad','pocasie','facebook','stav'].map(load)).then(([oz, od, po, fb, st]) => {
+Promise.all(['oznamy','odpad','pocasie','facebook','stav','ai'].map(load)).then(([oz, od, po, fb, st, ai]) => {
  oz = oz || []; od = od || [];
+ // AI: zrozumiteľné zhrnutia oznamov a týždenný prehľad
+ const zh = (ai && ai.zhrnutia) || {};
+ oz = oz.map(o => zh[o.id] ? {...o, text: zh[o.id], ai: true} : o);
+ const pr = ai && ai.prehlady && ai.prehlady[0];
+ if (pr && daysTo(pr.datum) > -10) {
+  $('#prehladMeta').innerHTML = `${fmtL(pr.datum)} · <span class="ailbl">AI</span> Text zostavila umelá inteligencia z oznamov obce, harmonogramu odpadu a predpovede počasia. Pri dôležitých veciach overte celý oznam.`;
+  $('#prehladText').innerHTML = `<h3>${esc(pr.nadpis)}</h3>` + pr.odseky.map(t => `<p>${esc(t)}</p>`).join('');
+  $('#prehlad').hidden = false; $('#navPrehlad').hidden = false;
+ }
  // počasie
  if (po) {
   const [t, k] = WMO(po.teraz.kod);
@@ -380,12 +398,12 @@ Promise.all(['oznamy','odpad','pocasie','facebook','stav'].map(load)).then(([oz,
  const hot = oz.filter(o => o.dolezite || o.novyCabaj).sort((a,b) => b.date.localeCompare(a.date)).slice(0, 3);
  if (hot[0]) { $('#topNews').textContent = hot[0].title; $('#topNewsDate').textContent = `zverejnené ${fmt(hot[0].date)}`; }
  const tagH = o => `${o.novyCabaj?'<span class="tag novy">Nový Cabaj</span> ':''}<span class="tag ${o.kategoria}">${KAT[o.kategoria]||'Iné'}</span>`;
- $('#hot').innerHTML = hot.map((o,i) => `<article class="card${i===0?' hot':''}">${tagH(o)}<h3>${esc(o.title)}</h3>${o.text?`<p style="margin:0">${esc(o.text)}</p>`:''}<span class="meta">${fmt(o.date)} · <a href="${esc(o.link)}">celý oznam</a></span></article>`).join('');
+ $('#hot').innerHTML = hot.map((o,i) => `<article class="card${i===0?' hot':''}">${tagH(o)}<h3>${esc(o.title)}</h3>${o.text?`<p style="margin:0">${o.ai?'<span class="ailbl" title="Zhrnutie pripravila AI">AI</span> ':''}${esc(o.text)}</p>`:''}<span class="meta">${fmt(o.date)} · <a href="${esc(o.link)}">celý oznam</a></span></article>`).join('');
  // oznamy s filtrom
  let filt = 'vsetko', shown = 8;
  const kats = ['vsetko', ...Object.keys(KAT).filter(k => oz.some(o => o.kategoria === k))];
  const drawChips = () => $('#chips').innerHTML = kats.map(k => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k===filt}">${k==='vsetko'?'Všetko':KAT[k]} <span class="meta">${k==='vsetko'?oz.length:oz.filter(o=>o.kategoria===k).length}</span></button>`).join('');
- const drawNews = () => { const l = oz.filter(o => filt==='vsetko' || o.kategoria===filt); $('#news').innerHTML = l.slice(0, shown).map(o => `<li><span class="meta">${fmt(o.date)}</span><div>${tagH(o)} <a href="${esc(o.link)}">${esc(o.title)}</a>${o.text?`<p>${esc(o.text)}</p>`:''}</div></li>`).join('') || '<li><span></span><div>Žiadne oznamy v tejto kategórii.</div></li>'; $('#moreBtn').hidden = l.length <= shown; };
+ const drawNews = () => { const l = oz.filter(o => filt==='vsetko' || o.kategoria===filt); $('#news').innerHTML = l.slice(0, shown).map(o => `<li><span class="meta">${fmt(o.date)}</span><div>${tagH(o)} <a href="${esc(o.link)}">${esc(o.title)}</a>${o.text?`<p>${o.ai?'<span class="ailbl" title="Zhrnutie pripravila AI">AI</span> ':''}${esc(o.text)}</p>`:''}</div></li>`).join('') || '<li><span></span><div>Žiadne oznamy v tejto kategórii.</div></li>'; $('#moreBtn').hidden = l.length <= shown; };
  $('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; filt = b.dataset.k; shown = 8; drawChips(); drawNews(); });
  $('#moreBtn').addEventListener('click', () => { shown += 10; drawNews(); });
  drawChips(); drawNews();
