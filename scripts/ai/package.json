@@ -1,0 +1,10 @@
+{
+  "name": "novycabaj-ai-obsah",
+  "private": true,
+  "type": "module",
+  "description": "AI tvorca obsahu pre novycabaj.sk (spúšťa GitHub Actions)",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "zod": "^4.6.7"
+  }
+}

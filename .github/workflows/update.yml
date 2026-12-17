@@ -3,7 +3,12 @@ name: Aktualizácia dát
 on:
   schedule:
     - cron: '7 * * * *'    # každú hodinu
-  workflow_dispatch: {}     # ručné spustenie v záložke Actions
+  workflow_dispatch:        # ručné spustenie v záložke Actions
+    inputs:
+      ai_prehlad_teraz:
+        description: 'Vytvoriť týždenný AI prehľad hneď (test)'
+        type: boolean
+        default: false
   push:
     paths: ['data/raw/**']  # zberač na Macu nahral nové RSS
 
@@ -31,6 +36,17 @@ jobs:
           ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
         run: node scripts/fetch-data.mjs
+      - name: AI obsah (zhrnutia oznamov, týždenný prehľad)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_POST: ${{ vars.FB_POST }}
+          AI_PREHLAD_TERAZ: ${{ inputs.ai_prehlad_teraz && '1' || '' }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "Kľúč ANTHROPIC_API_KEY nie je nastavený, AI obsah preskakujem."; exit 0; fi
+          npm ci --prefix scripts/ai --no-audit --no-fund
+          node scripts/ai/ai-obsah.mjs
       - name: Uložiť zmeny (Cloudflare Pages web sám nasadí)
         run: |
           git config user.name "novycabaj-bot"

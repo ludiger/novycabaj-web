@@ -148,6 +148,30 @@ async function pocasie() {
   };
 }
 
+// ---------- 3b. Výstrahy pred počasím (SHMÚ cez Meteoalarm, okres Nitra) ----------
+const VYSTRAHY_OKRES = 'Nitra';
+const VYS_TYP = [[/ic(e|ing)|glaze|freezing/i, 'poľadovica'], [/snow/i, 'sneh'], [/wind/i, 'silný vietor'], [/fog/i, 'hmla'], [/thunder/i, 'búrky'], [/rain|flood/i, 'dážď'], [/high.?temp|heat/i, 'horúčavy'], [/low.?temp|frost|cold/i, 'mráz'], [/fire/i, 'požiare']];
+const VYS_STUPEN = { moderate: '1. stupeň (žltá)', severe: '2. stupeň (oranžová)', extreme: '3. stupeň (červená)' };
+async function vystrahy() {
+  const xml = await getText('https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-slovakia');
+  const teraz = new Date();
+  const out = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(m => m[1])
+    .map(e => ({
+      id: tag(e, 'cap:identifier') || tag(e, 'id'),
+      okres: tag(e, 'cap:areaDesc'),
+      udalost: tag(e, 'cap:event'),
+      zavaznost: tag(e, 'cap:severity'),
+      od: tag(e, 'cap:onset') || tag(e, 'cap:effective'),
+      do: tag(e, 'cap:expires'),
+    }))
+    .map(v => ({ ...v, typ: (VYS_TYP.find(([re]) => re.test(v.udalost)) || [, 'nebezpečné počasie'])[1], stupen: VYS_STUPEN[v.zavaznost.toLowerCase()] || v.zavaznost }))
+    .filter(v => v.okres === VYSTRAHY_OKRES && v.do && new Date(v.do) > teraz && /moderate|severe|extreme/i.test(v.zavaznost))
+    .filter((v, i, all) => all.findIndex(w => w.udalost === v.udalost && w.od === v.od && w.do === v.do) === i)
+    .sort((a, b) => a.od.localeCompare(b.od));
+  log(`výstrahy: ${out.length} pre okres ${VYSTRAHY_OKRES}`);
+  return out;
+}
+
 // ---------- 4. Facebook stránka ----------
 const FB = 'https://graph.facebook.com/v24.0';
 const cistFb = v => String(v || '').trim().replace(/^["']|["']$/g, '').replace(/^access_token[\s:="]*/i, '').replace(/[\s",]+$/, '').trim();
@@ -215,6 +239,12 @@ async function upozornenia(oznamyList, odpadList) {
       await posliPush(a.typ === 'zbierka' ? 'zbierky' : 'darujem', (a.typ === 'zbierka' ? 'Zbierka: ' : 'Darujem: ') + a.nazov, a.popis || '', 'https://novycabaj.sk/#susedia');
     hotovo(id);
   }
+  // nové výstrahy pred počasím (SHMÚ)
+  for (const v of await readJson('vystrahy.json', [])) {
+    const id = 'vys:' + v.id; if (!novy(id)) continue;
+    if (!prvyBeh) await posliPush('pocasie', 'Výstraha SHMÚ pre okres Nitra', `${v.typ[0].toUpperCase() + v.typ.slice(1)}, ${v.stupen}`, 'https://novycabaj.sk/#vystrahy');
+    hotovo(id);
+  }
   // pripomienka vývozu odpadu večer pred dňom vývozu (18:00 – 19:59 miestneho času)
   const teraz = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Bratislava' }));
   if (teraz.getHours() >= 18 && teraz.getHours() < 20) {
@@ -246,6 +276,7 @@ const vysledky = [
   await krok('odpad', odpad, 'odpad.json'),
   await krok('pocasie', pocasie, 'pocasie.json'),
   await krok('facebook', facebookCitaj, 'facebook.json'),
+  await krok('vystrahy', vystrahy, 'vystrahy.json'),
   await krok('inzeraty', async () => { const j = JSON.parse(await getText('https://novycabaj.sk/api/inzeraty')); if (!Array.isArray(j.inzeraty)) throw new Error('neplatná odpoveď'); return { inzeraty: j.inzeraty }; }, 'inzeraty.json'),
 ];
 const oz = vysledky[0];
