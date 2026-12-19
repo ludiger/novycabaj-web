@@ -1,8 +1,85 @@
 [
  {
+  "id": "oznam-strankove-hodiny",
+  "title": "Oznam - stránkové hodiny",
+  "text": "Oznamujeme občanom, žeod 23. decembra 2026 do 6. januára 2027 (vrátane),bude Obecný úrad z dôvodu čerpania dovoleniek zatvorený.V nevyhnutných prípado...",
+  "link": "https://www.cabajcapor.sk/oznamy/oznam-strankove-hodiny.html",
+  "date": "2026-12-16",
+  "kategoria": "ine",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "co-so-zivym-vianocnym-stromcekom-po-sviatkoch-",
+  "title": "ČO SO ŽIVÝM VIANOČNÝM STROMČEKOM PO SVIATKOCH?",
+  "text": "Aj v tomto roku obec zabezpečí zber živých vianočných stromčekov priamo od vašich nehnuteľností.Zber sa uskutoční 11. a 12. januára 2027.Stromček zbav...",
+  "link": "https://www.cabajcapor.sk/oznamy/co-so-zivym-vianocnym-stromcekom-po-sviatkoch-.html",
+  "date": "2026-12-16",
+  "kategoria": "odpad",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "trojkralovy-koncert-1",
+  "title": "TROJKRÁĽOVÝ KONCERT",
+  "text": "Spríjemnite si záver vianočných sviatkov krásnym hudobným zážitkom.Obec Cabaj-Čápor vás srdečne pozýva na Trojkráľový koncert, na ktorom vystúpi voká...",
+  "link": "https://www.cabajcapor.sk/oznamy/trojkralovy-koncert-1.html",
+  "date": "2026-12-16",
+  "kategoria": "akcia",
+  "dolezite": true,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "daj-boh-stastia-spolocne-sa-obzrieme-za-rokom-2026",
+  "title": "DAJ BOH ŠŤASTIA – SPOLOČNE SA OBZRIEME ZA ROKOM 2026",
+  "text": "Čo všetko nám priniesol uplynulý rok, čo sa v našej obci podarilo a aké plány máme do budúcnosti?Obec Cabaj-Čápor a Zbor pre občianske záležitosti vá...",
+  "link": "https://www.cabajcapor.sk/oznamy/daj-boh-stastia-spolocne-sa-obzrieme-za-rokom-2026.html",
+  "date": "2026-12-16",
+  "kategoria": "ine",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "pouzivanie-pyrotechnickych-vyrobkov",
+  "title": "Používanie pyrotechnických výrobkov",
+  "text": "Vážení spoluobčania, v zmysle Čl. 7 Všeobecne záväzného nariadenia obce Cabaj-Čápor č. 1/2024 o používaní zábavnej pyrotechniky na území obce Cabaj-Čá...",
+  "link": "https://www.cabajcapor.sk/oznamy/pouzivanie-pyrotechnickych-vyrobkov.html",
+  "date": "2026-12-15",
+  "kategoria": "urad",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "oznam-mudr--marianna-sasi-wagnerova",
+  "title": "OZNAM - MUDr. Marianna Sasi Wagnerová",
+  "text": "MUDr. Mariana Sasin Wagnerová, oznamuje, že od 21.12.2026 do 08.01.2027 bude ambulanciav Cabaji-Čápore zatvorená. Dňa 22.12.2026, 28.12.2026 29.12.20...",
+  "link": "https://www.cabajcapor.sk/oznamy/oznam-mudr--marianna-sasi-wagnerova.html",
+  "date": "2026-12-10",
+  "kategoria": "ine",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "mikulas-opat-rozdaval-radost-v-nasej-obci",
+  "title": "MIKULÁŠ OPÄŤ ROZDÁVAL RADOSŤ V NAŠEJ OBCI",
+  "text": "Aj tento rok Mikuláš so svojimi pomocníkmi zavítal do všetkých častí našej obce, aby potešil našich najmenších.Úsmevy detí, rozžiarené očká a ich úpri...",
+  "link": "https://www.cabajcapor.sk/oznamy/mikulas-opat-rozdaval-radost-v-nasej-obci.html",
+  "date": "2026-12-07",
+  "kategoria": "akcia",
+  "dolezite": true,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
   "id": "zmena-cestovnych-poriadkov-v-regionalnej-doprave-od-13-12-2026",
   "title": "Zmena cestovných poriadkov v regionálnej doprave od 13.12.2026",
-  "text": "Linka 403 423 Nitra-Šaľa spoj 36 s odchodom z AS Šaľa o 6.10 h, predĺžená jazdná doba o 5 minút",
+  "text": "Linka 403 423 Nitra-Šaľaspoj 36 s odchodom z AS Šaľa o 6.10 h , predĺžená jazdná doba o 5 minút Linka 403 428 Nitra-Cabaj-Čápor-Mojmírovce-Nitraspoj 5...",
   "link": "https://www.cabajcapor.sk/oznamy/zmena-cestovnych-poriadkov-v-regionalnej-doprave-od-13-12-2026.html",
   "date": "2026-11-30",
   "kategoria": "doprava",
@@ -22,86 +99,9 @@
   "datumAkcie": null
  },
  {
-  "id": "oznamenie-o-ulozeni-zasielky-na-obecnom-urade-obce-cabaj-capor--t--hego",
-  "title": "Oznámenie o uložení zásielky na Obecnom úrade obce Cabaj-Čápor- T. Hego",
-  "text": "",
-  "link": "https://www.cabajcapor.sk/oznamy/oznamenie-o-ulozeni-zasielky-na-obecnom-urade-obce-cabaj-capor--t--hego.html",
-  "date": "2026-11-30",
-  "kategoria": "urad",
-  "dolezite": false,
-  "novyCabaj": false,
-  "datumAkcie": null
- },
- {
-  "id": "mikulas-v-nasej-obci",
-  "title": "Mikuláš v našej obci",
-  "text": "Milé deti, milí rodičia, už túto sobotu 5. decembra 2026 zavíta do našej obce svätý Mikuláš spolu so svojimi pomocníkmi.",
-  "link": "https://www.cabajcapor.sk/oznamy/mikulas-v-nasej-obci.html",
-  "date": "2026-11-30",
-  "kategoria": "akcia",
-  "dolezite": true,
-  "novyCabaj": false,
-  "datumAkcie": "2026-12-05"
- },
- {
-  "id": "plan-kontrolnej-cinnosti-hlavneho-kontrolora-obce-cabaj-capor-na-i--polrok-2027-navrh-",
-  "title": "Plán kontrolnej činnosti hlavného kontrolóra obce Cabaj-Čápor na I. polrok 2027 (návrh)",
-  "text": "",
-  "link": "https://www.cabajcapor.sk/oznamy/plan-kontrolnej-cinnosti-hlavneho-kontrolora-obce-cabaj-capor-na-i--polrok-2027-navrh-.html",
-  "date": "2026-11-29",
-  "kategoria": "urad",
-  "dolezite": false,
-  "novyCabaj": false,
-  "datumAkcie": null
- },
- {
-  "id": "vseobecne-zavazne-nariadenie-cislo-5-2026",
-  "title": "Všeobecne záväzné nariadenie číslo 5/2026 o výške príspevku zákonného zástupcu za pobyt dieťaťa v materskej škole",
-  "text": "Vyvesené na úradnej tabuli obce, webovom sídle obce a na CUET pred schválením v OZ od: 27.11.2026 do: 14.12.2026",
-  "link": "https://www.cabajcapor.sk/oznamy/vseobecne-zavazne-nariadenie-cislo-5-2026.html",
-  "date": "2026-11-26",
-  "kategoria": "urad",
-  "dolezite": false,
-  "novyCabaj": false,
-  "datumAkcie": null
- },
- {
-  "id": "vseobecne-zavazne-nariadenie-obce-cabaj-capor-c--4-2026-o-miestnych-daniach-navrh",
-  "title": "Všeobecne záväzné nariadenie obce Cabaj-Čápor č. 4/2026 o miestnych daniach - návrh",
-  "text": "Vyvesené na úradnej tabuli obce, webovom sídle obce a na CUET pred schválením v OZ od: 27.11.2026 do: 14.12.2026",
-  "link": "https://www.cabajcapor.sk/oznamy/vseobecne-zavazne-nariadenie-obce-cabaj-capor-c--4-2026-o-miestnych-daniach-navrh.html",
-  "date": "2026-11-26",
-  "kategoria": "urad",
-  "dolezite": false,
-  "novyCabaj": false,
-  "datumAkcie": null
- },
- {
-  "id": "vseobecne-zavazne-nariadenie-obce-cabaj-capor-c--3-2026",
-  "title": "Všeobecne záväzné nariadenie obce Cabaj-Čápor č. 3/2026 o miestnom poplatku za komunálne odpady - návrh",
-  "text": "Vyvesené na úradnej tabuli obce, webovom sídle obce a na CUET pred schválením v OZ od: 27.11.2026 do: 14.12.2026",
-  "link": "https://www.cabajcapor.sk/oznamy/vseobecne-zavazne-nariadenie-obce-cabaj-capor-c--3-2026.html",
-  "date": "2026-11-26",
-  "kategoria": "urad",
-  "dolezite": false,
-  "novyCabaj": false,
-  "datumAkcie": null
- },
- {
-  "id": "programovy-rozpocet-obce-cabaj-capor-na-roky-2027-az-2029-navrh",
-  "title": "Programový rozpočet obce Cabaj-Čápor na roky 2027 až 2029 - návrh",
-  "text": "",
-  "link": "https://www.cabajcapor.sk/oznamy/programovy-rozpocet-obce-cabaj-capor-na-roky-2027-az-2029-navrh.html",
-  "date": "2026-11-26",
-  "kategoria": "urad",
-  "dolezite": false,
-  "novyCabaj": false,
-  "datumAkcie": null
- },
- {
   "id": "ako-kurit-efektivne--lacnejsie-a-s-minimom-dymu",
   "title": "Ako kúriť efektívne, lacnejšie a s minimom dymu",
-  "text": "Vykurovacia sezóna je v plnom prúde a spôsob, akým kúrime, sa okamžite prejaví nielen na ovzduší v našej obci.",
+  "text": "Vykurovacia sezóna je v plnom prúde a spôsob, akým kúrime, sa okamžite prejaví nielen na ovzduší v našej obci, ale aj na našej peňaženke. Spaľovanie n...",
   "link": "https://www.cabajcapor.sk/oznamy/ako-kurit-efektivne--lacnejsie-a-s-minimom-dymu.html",
   "date": "2026-11-26",
   "kategoria": "upozornenie",
@@ -112,7 +112,7 @@
  {
   "id": "upozornenie-na-vyvoz-odpadu",
   "title": "Upozornenie na vývoz odpadu",
-  "text": "Vážení občania, v dôsledku nízkych nočných teplôt dochádza k primŕzaniu biologicky rozložiteľného odpadu.",
+  "text": "Vážení občania,v dôsledku nízkych nočných teplôt dochádza k primŕzaniu biologicky rozložiteľného odpadu (BRKO) k stenám a dnu zberných nádob. Takto za...",
   "link": "https://www.cabajcapor.sk/oznamy/upozornenie-na-vyvoz-odpadu.html",
   "date": "2026-11-25",
   "kategoria": "odpad",
@@ -121,20 +121,9 @@
   "datumAkcie": null
  },
  {
-  "id": "oznamenie-o-zacati-stavebneho-konania-spojeneho-s-uzemnym-konanim-sp-o291-2025",
-  "title": "Oznámenie o začatí stavebného konania spojeného s územným konaním SP o291/2025",
-  "text": "",
-  "link": "https://www.cabajcapor.sk/oznamy/oznamenie-o-zacati-stavebneho-konania-spojeneho-s-uzemnym-konanim-sp-o291-2025.html",
-  "date": "2026-11-24",
-  "kategoria": "urad",
-  "dolezite": false,
-  "novyCabaj": false,
-  "datumAkcie": null
- },
- {
   "id": "oznam-docasne-ulozisko-biologicky-rozlozitelneho-odpadu",
   "title": "OZNAM - Dočasné úložisko biologicky rozložiteľného odpadu",
-  "text": "Dočasné úložisko biologicky rozložiteľného odpadu bude od 1. decembra 2026 do odvolania zatvorené.",
+  "text": "Dočasné úložisko biologicky rozložiteľného odpadubude od 1. decembra 2026do odvolania zatvorené....",
   "link": "https://www.cabajcapor.sk/oznamy/oznam-docasne-ulozisko-biologicky-rozlozitelneho-odpadu.html",
   "date": "2026-11-18",
   "kategoria": "odpad",
@@ -144,8 +133,8 @@
  },
  {
   "id": "vyzva--obyvatelom-obce-cabaj-capore",
-  "title": "Výzva obyvateľom obce Cabaj-Čápor",
-  "text": "Vážení spoluobčania, v súvislosti s opakujúcim sa nezákonným spaľovaním komunálneho odpadu",
+  "title": "Výzva obyvateľom obce Cabaj-Čápore",
+  "text": "Vážení spoluobčania,v súvislosti s opakujúcim sa nezákonným spaľovaním komunálneho odpadu, najmä spaľovaním nebezpečného odpadu – káblov, fyzickými os...",
   "link": "https://www.cabajcapor.sk/oznamy/vyzva--obyvatelom-obce-cabaj-capore.html",
   "date": "2026-11-13",
   "kategoria": "odpad",
@@ -154,9 +143,20 @@
   "datumAkcie": null
  },
  {
+  "id": "oprava-rozhodnutia-c--ou-nr-plo1-2026-023505-017-zo-dna-07-10-2026-0",
+  "title": "Oprava rozhodnutia č. OU-NR-PLO1-2026/023505-017 zo dňa 07.10.2026",
+  "text": "",
+  "link": "https://www.cabajcapor.sk/oznamy/oprava-rozhodnutia-c--ou-nr-plo1-2026-023505-017-zo-dna-07-10-2026-0.html",
+  "date": "2026-10-29",
+  "kategoria": "urad",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
   "id": "oznam-o-zmenach-cestovnych-poriadkov-od-1-11-2026",
-  "title": "Oznam o zmenách cestovných poriadkov od 1.11.2026",
-  "text": "Oznam o zmenách: https://arriva.sk/nitra/zmena-cestovnych-poriadkov-v-regionalnej-doprave-od-1-11-2026/",
+  "title": "oznam o zmenách cestovných poriadkov od 1.11.2026",
+  "text": "Oznam o zmenách:https://arriva.sk/nitra/zmena-cestovnych-poriadkov-v-regionalnej-doprave-od-1-11-2026/ ...",
   "link": "https://www.cabajcapor.sk/oznamy/oznam-o-zmenach-cestovnych-poriadkov-od-1-11-2026.html",
   "date": "2026-10-24",
   "kategoria": "doprava",
@@ -176,9 +176,20 @@
   "datumAkcie": null
  },
  {
+  "id": "vyzva-na-vykonanie-jesennej-celoplosnej-deratizacie-na-uzemi-vsetkych-obci-v-okresoch-nitra--sala-a-zlate--moravce-v-obdobi-od-28-09-2026-do-30-11-202",
+  "title": "Výzva na vykonanie jesennej celoplošnej deratizácie na území všetkých obcí v okresoch Nitra, Šaľa a Zlaté Moravce v období od 28.09.2026 do 30.11.2026",
+  "text": "Regionálny úrad verejného zdravotníctva so sídlom v Nitre (ďalej len „RÚVZ so sídlom v Nitre“) ako príslušný orgán podľa § 3 ods. 1 písm. c) v spojení...",
+  "link": "https://www.cabajcapor.sk/oznamy/vyzva-na-vykonanie-jesennej-celoplosnej-deratizacie-na-uzemi-vsetkych-obci-v-okresoch-nitra--sala-a-zlate--moravce-v-obdobi-od-28-09-2026-do-30-11-202.html",
+  "date": "2026-09-18",
+  "kategoria": "upozornenie",
+  "dolezite": true,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
   "id": "nove-pravidla-pre-overovanie-listin-a-podpisov-od-01--09--2026",
   "title": "Nové pravidlá pre overovanie listín a podpisov od 01. 09. 2026",
-  "text": "Vážení občania, dňa 1. septembra 2026 vstúpil do účinnosti nový zákon o osvedčovaní listín a podpisov.",
+  "text": "Vážení občania,dňa 1. septembra 2026 vstúpil do účinnosti nový Zákon č. 78/2026 Z. z. o osvedčovaní listín a podpisov na listinách. Nahrádza viac ako ...",
   "link": "https://www.cabajcapor.sk/oznamy/nove-pravidla-pre-overovanie-listin-a-podpisov-od-01--09--2026.html",
   "date": "2026-09-08",
   "kategoria": "ine",
@@ -187,13 +198,134 @@
   "datumAkcie": null
  },
  {
+  "id": "oznamenie-o-case-a-miesta-konania-volieb-do-organov-samospravy-obci-24-10-2026-obcania-s-trvalym-pobytom-na-obci",
+  "title": "Oznámenie o čase a miesta konania volieb do orgánov samosprávy obcí 24.10.2026 - občania s trvalým pobytom na obci",
+  "text": "",
+  "link": "https://www.cabajcapor.sk/oznamy/oznamenie-o-case-a-miesta-konania-volieb-do-organov-samospravy-obci-24-10-2026-obcania-s-trvalym-pobytom-na-obci.html",
+  "date": "2026-09-04",
+  "kategoria": "urad",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "oznamenie-o-case-a-miesta-konania-volieb-do-organov-samospravnych-krajov-24-10-2026-obcania-s-trvalym-pobytom-na-obci",
+  "title": "Oznámenie o čase a miesta konania volieb do orgánov samosprávnych krajov 24.10.2026 občania s trvalým pobytom na obci",
+  "text": "",
+  "link": "https://www.cabajcapor.sk/oznamy/oznamenie-o-case-a-miesta-konania-volieb-do-organov-samospravnych-krajov-24-10-2026-obcania-s-trvalym-pobytom-na-obci.html",
+  "date": "2026-09-04",
+  "kategoria": "urad",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "vseobecne-zavazne-nariadenie-obce-cabaj-capor-cislo-2-2026--statut--obce-cabaj-capor--navrh-",
+  "title": "Všeobecne záväzné nariadenie obce Cabaj-Čápor číslo 2/2026 Štatút obce Cabaj-Čápor (návrh)",
+  "text": "Vyvesené na úradnej tabuli obce, webovom sídle obce a na CUET pred schválením v OZ od: 28.8.2026 do: 14.9.2026 a po schválení v OZ: od: 15.9.2026 do: ...",
+  "link": "https://www.cabajcapor.sk/oznamy/vseobecne-zavazne-nariadenie-obce-cabaj-capor-cislo-2-2026--statut--obce-cabaj-capor--navrh-.html",
+  "date": "2026-08-25",
+  "kategoria": "urad",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
   "id": "oznam-dni-obce-2026",
   "title": "Oznam Dni obce 2026",
-  "text": "Vážení spoluobčania, s ľútosťou Vám oznamujeme, že dnešná časť programu Dní obce je zrušená bez náhrady.",
+  "text": "Vážení spoluobčania, s ľútosťou Vám oznamujeme, že dnešná časť programu Dní obce je zrušená bez náhrady, a to z technických príčin, spôsobených ...",
   "link": "https://www.cabajcapor.sk/oznamy/oznam-dni-obce-2026.html",
   "date": "2026-08-21",
   "kategoria": "akcia",
   "dolezite": true,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "duslo--a-s-informacia-pre-verejnost",
+  "title": "DUSLO a.s. informácia pre verejnosť",
+  "text": "Obsahom dokumentu je okrem iného:popis plnenia vybraných povinností na úseku prevencie ZPH našou spoločnosťou,informácie o nebezpečných látkach príto...",
+  "link": "https://www.cabajcapor.sk/oznamy/duslo--a-s-informacia-pre-verejnost.html",
+  "date": "2026-07-27",
+  "kategoria": "ine",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "zverejnenie-elektronickej-adresy-na-dorucenie-oznamenia-o-delegovani-clena-a-nahradnika-do-miestnej-volebnej-komisie-a-okrskovej-komisie-pre-volby-do-",
+  "title": "ZVEREJNENIE elektronickej adresy na doručenie oznámenia o delegovaní člena a náhradníka do miestnej volebnej komisie a okrskovej komisie pre voľby do orgánov samosprávy obcí a voľby do orgánov samosprávnych krajov",
+  "text": "E-mailová adresa na doručenie oznámenia o delegovaní člena a náhradníka do miestnej volebnej komisie a okrskovej komisie pre voľby do orgánov samosprá...",
+  "link": "https://www.cabajcapor.sk/oznamy/zverejnenie-elektronickej-adresy-na-dorucenie-oznamenia-o-delegovani-clena-a-nahradnika-do-miestnej-volebnej-komisie-a-okrskovej-komisie-pre-volby-do-.html",
+  "date": "2026-07-20",
+  "kategoria": "urad",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "vymenovanie-zapisovatela-miestnej-volebnej-komisie-volby-2026",
+  "title": "Vymenovanie zapisovateľa miestnej volebnej komisie – voľby 2026",
+  "text": "Vymenovaniezapisovateľky miestnej volebnej komisiepre voľby do orgánov samosprávy obcekonané dňa 24. októbra 2026 V súlade s § 169 ods. 6 zákona NR SR...",
+  "link": "https://www.cabajcapor.sk/oznamy/vymenovanie-zapisovatela-miestnej-volebnej-komisie-volby-2026.html",
+  "date": "2026-07-14",
+  "kategoria": "urad",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "urcenie-volebnych-obvodov-a-pocet-poslancov-obecneho--zastupitelstva",
+  "title": "Určenie volebných obvodov a počet poslancov obecného zastupiteľstva",
+  "text": "Uznesenie č. 69/2026zo zasadnutia Obecného zastupiteľstva obce Cabaj-Čáporzo dňa 13. júla 2026 a) Obecné zastupiteľstvo v Cabaji-Čáporeurčujepre voľby...",
+  "link": "https://www.cabajcapor.sk/oznamy/urcenie-volebnych-obvodov-a-pocet-poslancov-obecneho--zastupitelstva.html",
+  "date": "2026-07-14",
+  "kategoria": "urad",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "zavery-a-odporucania-zo-zasadnutia--krizoveho-stabu-okresneho-uradu-nitra",
+  "title": "Závery a odporúčania zo zasadnutia Krízového štábu Okresného úradu Nitra",
+  "text": "Závery a odporúčania zo zasadnutia Krízového štábu Okresného úradu Nitra ...",
+  "link": "https://www.cabajcapor.sk/oznamy/zavery-a-odporucania-zo-zasadnutia--krizoveho-stabu-okresneho-uradu-nitra.html",
+  "date": "2026-06-30",
+  "kategoria": "upozornenie",
+  "dolezite": true,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "upozornenie-na-vyvazanie-komunalneho-odpadu-z-domacnosti-len-po-uhradeni-poplatku",
+  "title": "Upozornenie na vyvážanie komunálneho odpadu z domácností len po uhradení poplatku",
+  "text": "Vážení spoluobčania,upozorňujeme na to, že odo dňa 2. júla 2026 nebude zberovou spoločnosťou vyvážaný komunálny odpad z domácností obce Cabaj-Čápor, ...",
+  "link": "https://www.cabajcapor.sk/oznamy/upozornenie-na-vyvazanie-komunalneho-odpadu-z-domacnosti-len-po-uhradeni-poplatku.html",
+  "date": "2026-06-19",
+  "kategoria": "odpad",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "dni-obce-cabaj-capor-2026",
+  "title": "Dni obce Cabaj-Čápor 2026",
+  "text": "",
+  "link": "https://www.cabajcapor.sk/oznamy/dni-obce-cabaj-capor-2026.html",
+  "date": "2026-06-17",
+  "kategoria": "akcia",
+  "dolezite": true,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
+  "id": "dotaznik-o-kvalite-zivota-a-potrebach-jednotlivych-obci",
+  "title": "Dotazník o kvalite života a potrebách jednotlivých obcí",
+  "text": "Vážení občania,Miestna akčná skupina CEDRON – NITRAVA pripravila dotazník pre obyvateľov územia miestnej akčnej skupiny, ktorý je zameraný na zistenie...",
+  "link": "https://www.cabajcapor.sk/oznamy/dotaznik-o-kvalite-zivota-a-potrebach-jednotlivych-obci.html",
+  "date": "2026-05-29",
+  "kategoria": "ine",
+  "dolezite": false,
   "novyCabaj": false,
   "datumAkcie": null
  }
