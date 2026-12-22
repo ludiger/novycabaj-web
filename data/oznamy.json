@@ -1,5 +1,16 @@
 [
  {
+  "id": "pokojne-a-pozehnane-vianoce",
+  "title": "POKOJNÉ A POŽEHNANÉ VIANOCE",
+  "text": "POKOJNÉ A POŽEHNANÉ VIANOCE Milí spoluobčania,prajeme vám, aby ste najkrajšie sviatky roka prežili v zdraví, pokoji a v kruhu svojich najbližších.Nec...",
+  "link": "https://www.cabajcapor.sk/oznamy/pokojne-a-pozehnane-vianoce.html",
+  "date": "2026-12-16",
+  "kategoria": "ine",
+  "dolezite": false,
+  "novyCabaj": false,
+  "datumAkcie": null
+ },
+ {
   "id": "oznam-strankove-hodiny",
   "title": "Oznam - stránkové hodiny",
   "text": "Oznamujeme občanom, žeod 23. decembra 2026 do 6. januára 2027 (vrátane),bude Obecný úrad z dôvodu čerpania dovoleniek zatvorený.V nevyhnutných prípado...",
@@ -315,17 +326,6 @@
   "date": "2026-06-17",
   "kategoria": "akcia",
   "dolezite": true,
-  "novyCabaj": false,
-  "datumAkcie": null
- },
- {
-  "id": "dotaznik-o-kvalite-zivota-a-potrebach-jednotlivych-obci",
-  "title": "Dotazník o kvalite života a potrebách jednotlivých obcí",
-  "text": "Vážení občania,Miestna akčná skupina CEDRON – NITRAVA pripravila dotazník pre obyvateľov územia miestnej akčnej skupiny, ktorý je zameraný na zistenie...",
-  "link": "https://www.cabajcapor.sk/oznamy/dotaznik-o-kvalite-zivota-a-potrebach-jednotlivych-obci.html",
-  "date": "2026-05-29",
-  "kategoria": "ine",
-  "dolezite": false,
   "novyCabaj": false,
   "datumAkcie": null
  }
